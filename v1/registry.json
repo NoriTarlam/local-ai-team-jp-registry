@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 48,
-  "publishedAt": "2026-10-03T12:00:00Z",
+  "revision": 49,
+  "publishedAt": "2026-11-26T21:08:39Z",
   "models": [
     {
       "id": "qwen2.5-0.5b-instruct",
@@ -2574,6 +2574,83 @@
           ],
           "accelerators": [
             "gpu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mirai-4b",
+      "name": {
+        "ja": "MiRAI-4B",
+        "en": "MiRAI-4B"
+      },
+      "description": {
+        "ja": "日本語・英語・インドネシア語の会話モデルです。ダウンロードは約2.6 GBです。初回などは、読み込みに時間がかかることがあります。",
+        "en": "A chat model for Japanese, English, and Indonesian. The download is about 2.6 GB. Loading can take longer, especially on first use."
+      },
+      "developer": "K-AI",
+      "origin": "overseas",
+      "version": "0.1",
+      "releasedAt": "2026-10-31",
+      "parameterCount": 4022468096,
+      "languages": [
+        "ja",
+        "en",
+        "id"
+      ],
+      "tags": [],
+      "purposes": [
+        "chat"
+      ],
+      "license": {
+        "id": "apache-2.0",
+        "name": "Apache License",
+        "version": "2.0",
+        "url": "https://huggingface.co/K-Ai-Official/MiRAI-4B#license",
+        "commercialUse": "restricted",
+        "redistribution": true,
+        "modification": true,
+        "attributionRequired": true,
+        "requiresUserAcceptance": false,
+        "reviewed": true,
+        "notice": "重みは Apache 2.0 です。英語の学習データは、メタデータと本文でライセンスの表記が異なります。商用利用の前に、作者の案内に従って学習データの利用条件をご確認ください。",
+        "localizedNotice": {
+          "ja": "重みは Apache 2.0 です。英語の学習データは、メタデータと本文でライセンスの表記が異なります。商用利用の前に、作者の案内に従って学習データの利用条件をご確認ください。",
+          "en": "The weights are licensed under Apache 2.0. The English training dataset lists different licenses in its metadata and description. Follow the author’s guidance and check the dataset terms before commercial use."
+        }
+      },
+      "artifacts": [
+        {
+          "id": "mirai-4b-q4km-gguf",
+          "format": "gguf",
+          "quantization": "Q4_K_M",
+          "capabilities": [
+            "text",
+            "streaming"
+          ],
+          "estimatedRamBytes": 3400000000,
+          "maxContext": 2048,
+          "kvCacheBytesPerToken": 147456,
+          "files": [
+            {
+              "role": "weights",
+              "fileName": "model.gguf",
+              "url": "https://huggingface.co/bartowski/K-Ai-Official_MiRAI-4B-GGUF/resolve/2e51657e934154014c96084ee849fbdfa4d71a78/K-Ai-Official_MiRAI-4B-Q4_K_M.gguf",
+              "sizeBytes": 2594500992,
+              "sha256": "8553284f93c3a641fc30f030579bcd5fee958e560a6a57f0933bb236483d716c"
+            }
+          ],
+          "support": [
+            {
+              "runtime": "llamaCpp",
+              "platform": "android",
+              "status": "verified"
+            },
+            {
+              "runtime": "llamaCpp",
+              "platform": "ios",
+              "status": "verified"
+            }
           ]
         }
       ]
@@ -5582,5 +5659,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-09-24T12:00:00Z"
+  "updatedAt": "2026-11-26T11:03:16Z"
 }

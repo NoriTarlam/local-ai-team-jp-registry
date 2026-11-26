@@ -1,1 +1,1 @@
-{"keyId":"registry-2026","algorithm":"ed25519","signature":"zsXsR/0uQkrq6bPTAdWwv50d68LpNDEZVmPdy3zZkY65nzNAwY/q4KLr4webwPaw71yU4PUTyP5T7tHOBRCmCw=="}
+{"keyId":"registry-2026","algorithm":"ed25519","signature":"HULQU0KxuugedO2Qy168YrNYgS1Jgs8bWHXmLMXn0yZsMPZO176bwg61lp0c94A4WkI9Qbb3nPapnN9f0jqoDg=="}
