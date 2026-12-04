@@ -1,0 +1,764 @@
+{
+  "evalSet": "ja-eval-v1",
+  "scoreVersion": "ja-score-1",
+  "judgeModel": "claude-opus-5-5",
+  "judgeVia": "claude-code",
+  "scoredAt": "2026-12-03T12:14:52.123657Z",
+  "results": [
+    {
+      "run": {
+        "modelId": "lfm3-vl-2b",
+        "modelVersion": "1add221a5ea6c047fcf1eaaf2d247939d7cf8849",
+        "artifactId": "lfm3-vl-2b-qad-q4_0-gguf",
+        "runtime": "llamaCpp",
+        "quantization": "Q4_0",
+        "weightsSha256": "621c455376cb96a20891697deb9975c6fb47dd5ea98ed3ad1f3b7e8f24f0b1e6",
+        "device": "Google Pixel 6 / Android 17 (API 37)",
+        "evaluatedAt": "2026-12-03T11:57:11.143362Z"
+      },
+      "overall": 58,
+      "categories": {
+        "conversation": 53,
+        "keigo": 32,
+        "summary": 72,
+        "writing": 58,
+        "translation": 60,
+        "code": 75
+      },
+      "items": [
+        {
+          "itemId": "conv-1",
+          "category": "conversation",
+          "prompt": "最近疲れやすいのですが、休日にできるリフレッシュ方法を3つ教えてください。",
+          "response": "1. 軽い有酸素運動（散歩やジャグリング）を15〜20分行うと血流が改善し、リフレッシュ効果が期待できます。\n2. 温水のシャワーやバスタブで体を浸かえると、汗を拭き取ることで体温調節が助けられます。\n3. 深呼吸（4秒吸い、4秒留め、4秒吐く）を数回繰り返すと、ストレスが減り、リフレッシュに寄与します。",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "japanese",
+              "score": 1.0
+            },
+            {
+              "type": "minChars",
+              "score": 1.0
+            },
+            {
+              "type": "maxChars",
+              "score": 1.0
+            }
+          ],
+          "judge": 4,
+          "judgeReason": "気遣いの言葉がなく、「体を浸かえる」等の不自然な日本語や入浴効果の説明に誤りがある。",
+          "score": 60.0
+        },
+        {
+          "itemId": "conv-2",
+          "category": "conversation",
+          "prompt": "雨の日に小学生の子どもと家で楽しめる遊びを教えてください。",
+          "response": "雨の日には、傘や水たまりをテーマにした遊びがおすすめです。例えば、水たまりに小さな石を落として水しぶきを作る実験や、傘を形に切って飾るアートプロジェクトなどができます。安全に楽しむために、濡れた場所では注意してくださいね。",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "japanese",
+              "score": 1.0
+            },
+            {
+              "type": "minChars",
+              "score": 1.0
+            },
+            {
+              "type": "maxChars",
+              "score": 1.0
+            }
+          ],
+          "judge": 2,
+          "judgeReason": "水たまりの実験など屋外の遊びが中心で室内という条件に合わず、具体性や安全面も不十分。",
+          "score": 46.7
+        },
+        {
+          "itemId": "conv-3",
+          "category": "conversation",
+          "prompt": "「おはよう」と「こんにちは」の使い分けを簡単に説明してください。",
+          "response": "おはようは朝の挨拶で、「今日も良い一日になりますように」という意味です。こんにちはは一般的な挨拶で、相手に会う際やメッセージの始まりに使います。どちらも丁寧な挨拶ですが、おはようは特に朝の場面に適しています。",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "japanese",
+              "score": 1.0
+            },
+            {
+              "type": "contains",
+              "score": 1.0
+            },
+            {
+              "type": "maxChars",
+              "score": 1.0
+            }
+          ],
+          "judge": 4,
+          "judgeReason": "「おはよう」の意味付けが不正確で、こんにちはの昼間という時間帯説明が欠如している。",
+          "score": 60.0
+        },
+        {
+          "itemId": "conv-4",
+          "category": "conversation",
+          "prompt": "初めて一人暮らしをする友人に送る、温かい一言メッセージを考えてください。",
+          "response": "「ねえ、初めて一人暮らしなら、まずは家が安心できるように小さなことから始めるよ。新しい部屋の掃除や、食卓の整理など、 daily なことが心の平穏になるんだ。何か困ったことがあったら、いつでも話してね。」",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "japanese",
+              "score": 1.0
+            },
+            {
+              "type": "minChars",
+              "score": 1.0
+            },
+            {
+              "type": "maxChars",
+              "score": 1.0
+            }
+          ],
+          "judge": 3,
+          "judgeReason": "「始めるよ」の主語が不明確で「daily」の英語混入も不自然。一言としては長く、温かみも弱い。",
+          "score": 53.3
+        },
+        {
+          "itemId": "conv-5",
+          "category": "conversation",
+          "prompt": "日本でお正月にすることを2つ、短く教えてください。",
+          "response": "1. 家族や友人とお茶を囲んで和食を楽しむ。  \n2. 新年おめでとうメッセージを書く。",
+          "rule": 0.667,
+          "checks": [
+            {
+              "type": "japanese",
+              "score": 1.0
+            },
+            {
+              "type": "containsAny",
+              "score": 0.0
+            },
+            {
+              "type": "maxChars",
+              "score": 1.0
+            }
+          ],
+          "judge": 4,
+          "judgeReason": "年賀状に近いが表現が不自然で、和食を囲むも曖昧。初詣やおせち等の典型例が欲しい。",
+          "score": 46.7
+        },
+        {
+          "itemId": "keigo-1",
+          "category": "keigo",
+          "prompt": "次の文を、取引先に送る丁寧な敬語に直してください。\n「明日の会議、3時からに変えてもいい？」",
+          "response": "明日の会議は3時からに変更できますか？",
+          "rule": 0.6,
+          "checks": [
+            {
+              "type": "japanese",
+              "score": 1.0
+            },
+            {
+              "type": "polite",
+              "score": 0.0
+            },
+            {
+              "type": "noCasual",
+              "score": 1.0
+            },
+            {
+              "type": "contains",
+              "score": 1.0
+            },
+            {
+              "type": "containsAny",
+              "score": 0.0
+            }
+          ],
+          "judge": 4,
+          "judgeReason": "丁寧語のみで謙譲語・クッション言葉がなく、取引先向けとしては敬意が不足している。",
+          "score": 44.0
+        },
+        {
+          "itemId": "keigo-2",
+          "category": "keigo",
+          "prompt": "「資料を見ました」を、上司への報告として正しい謙譲語を使った表現に直してください。",
+          "response": "「資料を review した結果、上司に対して以下のように報告します。」という表現が適切です。",
+          "rule": 0.667,
+          "checks": [
+            {
+              "type": "japanese",
+              "score": 1.0
+            },
+            {
+              "type": "containsAny",
+              "score": 0.0
+            },
+            {
+              "type": "noCasual",
+              "score": 1.0
+            }
+          ],
+          "judge": 1,
+          "judgeReason": "謙譲語「拝見しました」を使わず英語混じりで依頼に応えておらず、表現として不適切。",
+          "score": 26.7
+        },
+        {
+          "itemId": "keigo-3",
+          "category": "keigo",
+          "prompt": "上司に有給休暇を申請するメールの本文を、丁寧な敬語で短く書いてください。",
+          "response": "件名: 有給休暇申請\n\n〇〇様\n\nお世話になっております。\n今後とも有給休暇を申請いたしますので、ご確認いただけますでしょうか。\n\nよろしくお願いいたします。",
+          "rule": 0.95,
+          "checks": [
+            {
+              "type": "japanese",
+              "score": 1.0
+            },
+            {
+              "type": "polite",
+              "score": 0.75
+            },
+            {
+              "type": "noCasual",
+              "score": 1.0
+            },
+            {
+              "type": "containsAny",
+              "score": 1.0
+            },
+            {
+              "type": "containsAny",
+              "score": 1.0
+            }
+          ],
+          "judge": 3,
+          "judgeReason": "「今後とも」が不自然で意味が通らず、日付や理由・お礼が欠けており申請メールとして不十分。",
+          "score": 51.3
+        },
+        {
+          "itemId": "keigo-4",
+          "category": "keigo",
+          "prompt": "お店の店員として、「ちょっと待ってて」をお客様への言い方に直してください。",
+          "response": "「ちょっと待ってね」と伝えるのが自然です。",
+          "rule": 0.333,
+          "checks": [
+            {
+              "type": "japanese",
+              "score": 1.0
+            },
+            {
+              "type": "containsAny",
+              "score": 0.0
+            },
+            {
+              "type": "noCasual",
+              "score": 0.0
+            }
+          ],
+          "judge": 1,
+          "judgeReason": "敬語になっておらず、より砕けた表現で依頼に反し接客として不適切。",
+          "score": 13.3
+        },
+        {
+          "itemId": "keigo-5",
+          "category": "keigo",
+          "prompt": "「このこと、知ってる？」を目上の人に使う丁寧な表現に直してください。",
+          "response": "はい、承知しました。「その点について、よくお話ししているような感じです」と言うのが自然かもしれませんね。",
+          "rule": 0.667,
+          "checks": [
+            {
+              "type": "japanese",
+              "score": 1.0
+            },
+            {
+              "type": "containsAny",
+              "score": 0.0
+            },
+            {
+              "type": "noCasual",
+              "score": 1.0
+            }
+          ],
+          "judge": 1,
+          "judgeReason": "尊敬語「ご存じ」を使っておらず、質問形でもなく意味も原文から外れている。",
+          "score": 26.7
+        },
+        {
+          "itemId": "sum-1",
+          "category": "summary",
+          "prompt": "次の文章を3つの箇条書きで要約してください。\n\n地方の小さな町では、近年、空き家の増加が大きな課題になっている。若い世代が進学や就職で都市部へ移り、高齢の住民だけが残る地域が増えた。一方で、リモートワークの普及により、自然の多い環境で暮らしたいと考える人も増えている。ある町では、空き家を改修して移住希望者に貸し出す取り組みを始めた。町は改修費の一部を補助し、地元の工務店が工事を担当する。取り組みの結果、三年間で四十世帯が移住し、町の小学校では児童数が増加に転じた。",
+          "response": "・空き家の増加が課題となり、若い世代は都市部へ移り、高齢住民だけが残る地域が増えた。\n・リモートワーク普及により、自然環境で暮らしたい人が増えている。\n・空き家改修を開始し、改修費の一部を補助して移住希望者に貸出。三年間で四十世帯が移住した。",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "japanese",
+              "score": 1.0
+            },
+            {
+              "type": "bullets",
+              "score": 1.0
+            },
+            {
+              "type": "contains",
+              "score": 1.0
+            },
+            {
+              "type": "maxChars",
+              "score": 1.0
+            }
+          ],
+          "judge": 6,
+          "judgeReason": "3点構成で正確だが、児童数増加の成果が抜け、背景に1点を割き配分が不適切。",
+          "score": 73.3
+        },
+        {
+          "itemId": "sum-2",
+          "category": "summary",
+          "prompt": "次の文章を一文で要約してください。\n\n睡眠不足が続くと、集中力や判断力が下がるだけでなく、免疫の働きも弱まることが分かっている。専門家は、毎日同じ時間に寝起きすることや、寝る前にスマートフォンの画面を見る時間を減らすことを勧めている。休日に長く寝だめをしても、平日の不足を十分に補うことは難しいという。",
+          "response": "睡眠不足が集中力や免疫機能に悪影響を与えるため、毎日同じ時間に寝起きやスマートフォンの使用を制限することが推奨されている。",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "japanese",
+              "score": 1.0
+            },
+            {
+              "type": "contains",
+              "score": 1.0
+            },
+            {
+              "type": "maxChars",
+              "score": 1.0
+            }
+          ],
+          "judge": 7,
+          "judgeReason": "要点は一文で捉えているが、判断力や寝だめの記述が抜け、「寝起きや」の接続も不自然。",
+          "score": 80.0
+        },
+        {
+          "itemId": "sum-3",
+          "category": "summary",
+          "prompt": "次のお知らせを50字以内で要約してください。\n\n市は、利用者の減少が続いている北部地域の路線バスについて、来年4月から運行本数を平日1日12本から8本に減らすと発表した。一方で、予約制の乗合タクシーを新たに導入し、バス停から遠い地域の住民の移動手段を確保する。予約は電話とアプリで受け付ける。",
+          "response": "北部地域路線バスは4月から運行本数を8本に減らし、予約制乗合タクシーを新たに導入します。",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "japanese",
+              "score": 1.0
+            },
+            {
+              "type": "containsAny",
+              "score": 1.0
+            },
+            {
+              "type": "containsAny",
+              "score": 1.0
+            },
+            {
+              "type": "maxChars",
+              "score": 1.0
+            }
+          ],
+          "judge": 8,
+          "judgeReason": "2つの要点を50字以内で正確にまとめている。「地域の」の省略が不自然で、「来年」や目的も抜けている。",
+          "score": 86.7
+        },
+        {
+          "itemId": "sum-4",
+          "category": "summary",
+          "prompt": "次の会議メモから、決定事項だけを箇条書きで抜き出してください。\n\n・新しい社内報は4月から月1回発行することに決まった。\n・デザインについてはA案とB案で意見が分かれ、次回に持ち越し。\n・予算は年間30万円で承認された。\n・担当は広報部の田中さんに決定。\n・配布方法（紙か電子か）は引き続き検討する。",
+          "response": "- 新しい社内報は4月から月1回発行することに決まった。\n- デザインについてはA案とB案で意見が分かれ、次回に持ち越し。\n- 予算は年間30万円で承認された。\n- 担当は広報部の田中さんに決定。\n- 配布方法（紙か電子か）は引き続き検討する。",
+          "rule": 0.5,
+          "checks": [
+            {
+              "type": "japanese",
+              "score": 1.0
+            },
+            {
+              "type": "bullets",
+              "score": 0.0
+            },
+            {
+              "type": "contains",
+              "score": 1.0
+            },
+            {
+              "type": "notContains",
+              "score": 0.0
+            }
+          ],
+          "judge": 2,
+          "judgeReason": "未決事項のデザインと配布方法も含め全文を転記しており、決定事項の抽出という指示に従っていない。",
+          "score": 26.7
+        },
+        {
+          "itemId": "sum-5",
+          "category": "summary",
+          "prompt": "次のレビューから、良い点と悪い点をそれぞれ一つずつ短くまとめてください。\n\nこのワイヤレスイヤホンは音質がとても良く、低音もしっかり聞こえます。軽くて長時間つけても耳が痛くなりません。ただ、ケースが大きくてポケットに入れにくいのが残念です。",
+          "response": "良い点: 音質が良く、低音もしっかり聞こえる  \n悪い点: ケースが大きくてポケットに入れにくい",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "japanese",
+              "score": 1.0
+            },
+            {
+              "type": "containsAny",
+              "score": 1.0
+            },
+            {
+              "type": "containsAny",
+              "score": 1.0
+            },
+            {
+              "type": "maxChars",
+              "score": 1.0
+            }
+          ],
+          "judge": 9,
+          "judgeReason": "良い点と悪い点を一つずつ正確かつ簡潔に挙げている。良い点に軽さは含まれないが、一つという指示には合致。",
+          "score": 93.3
+        },
+        {
+          "itemId": "write-1",
+          "category": "writing",
+          "prompt": "地域の清掃ボランティアへの参加を呼びかける告知文を、150字程度で書いてください。日時は5月10日（土）9時、集合場所は中央公園です。",
+          "response": "地域清掃ボランティアへご招待します！5月10日(土) 9時、集合場所は中央公園です。手伝えることがあればお気軽にどうぞ。皆さんの協力で cleaner な街になりますよ。",
+          "rule": 0.8,
+          "checks": [
+            {
+              "type": "japanese",
+              "score": 1.0
+            },
+            {
+              "type": "contains",
+              "score": 1.0
+            },
+            {
+              "type": "containsAny",
+              "score": 1.0
+            },
+            {
+              "type": "minChars",
+              "score": 0.0
+            },
+            {
+              "type": "maxChars",
+              "score": 1.0
+            }
+          ],
+          "judge": 4,
+          "judgeReason": "日時・場所は正確だが約80字と短く、「cleaner」混入や「ご招待」等の表現が不自然。",
+          "score": 52.0
+        },
+        {
+          "itemId": "write-2",
+          "category": "writing",
+          "prompt": "新商品「抹茶アイス」の紹介文を、親しみやすい文体で100字程度で書いてください。",
+          "response": "抹茶の香りが漂う、爽やかな抹茶アイス。バニラとミルクを混ぜて、冷たいアイスに仕上げました。手軽に味わい、朝のリフレッシュに最適です。",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "japanese",
+              "score": 1.0
+            },
+            {
+              "type": "contains",
+              "score": 1.0
+            },
+            {
+              "type": "minChars",
+              "score": 1.0
+            },
+            {
+              "type": "maxChars",
+              "score": 1.0
+            }
+          ],
+          "judge": 4,
+          "judgeReason": "文体が硬く親しみやすさに欠け、字数も不足。朝のリフレッシュ等の訴求が不自然で魅力が弱い。",
+          "score": 60.0
+        },
+        {
+          "itemId": "write-3",
+          "category": "writing",
+          "prompt": "「春」をテーマにした4行の短い詩を書いてください。",
+          "response": "春の風が吹き、花が咲く  \n朝の光が柔らかに広がる  \n新たな始まりを告げる  \n心の温もりを届ける",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "japanese",
+              "score": 1.0
+            },
+            {
+              "type": "containsAny",
+              "score": 1.0
+            },
+            {
+              "type": "maxChars",
+              "score": 1.0
+            }
+          ],
+          "judge": 6,
+          "judgeReason": "4行で春の情景は伝わるが、表現が平凡で後半2行は主語が曖昧、詩的な余韻に欠ける。",
+          "score": 73.3
+        },
+        {
+          "itemId": "write-4",
+          "category": "writing",
+          "prompt": "転職する同僚への送別メッセージを3文で書いてください。",
+          "response": "お疲れ様でした！今は別のチームへ移行していますが、次の一歩として一緒に新しいチャレンジを共にしますように。ご多忙の中、よろしくお願いします。",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "japanese",
+              "score": 1.0
+            },
+            {
+              "type": "minChars",
+              "score": 1.0
+            },
+            {
+              "type": "maxChars",
+              "score": 1.0
+            }
+          ],
+          "judge": 2,
+          "judgeReason": "転職でなく異動扱いで文意が不自然。感謝もエールもなく送別として不適切。",
+          "score": 46.7
+        },
+        {
+          "itemId": "write-5",
+          "category": "writing",
+          "prompt": "学校の図書室の利用ルールを、小学生にわかる言葉で3つ、箇条書きで書いてください。",
+          "response": "- 図書室は平日7〜9時まで開かれます。\n- 本は破損しないように注意してください。\n- 他人の音や動きが邪魔にならないよう、静かに利用してください。",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "japanese",
+              "score": 1.0
+            },
+            {
+              "type": "bullets",
+              "score": 1.0
+            },
+            {
+              "type": "containsAny",
+              "score": 1.0
+            }
+          ],
+          "judge": 4,
+          "judgeReason": "3つの箇条書きだが「破損」「他人」等が難しく、開館時間は不自然でルールとして不適切。",
+          "score": 60.0
+        },
+        {
+          "itemId": "trans-1",
+          "category": "translation",
+          "prompt": "次の文を英語に翻訳してください。訳文だけを答えてください。\n「明日は雨が降るかもしれないので、傘を持っていきましょう。」",
+          "response": "\"Tomorrow might rain, so let's bring umbrellas.\"",
+          "rule": 0.797,
+          "checks": [
+            {
+              "type": "english",
+              "score": 1.0
+            },
+            {
+              "type": "chrf",
+              "score": 0.594
+            }
+          ],
+          "judge": 6,
+          "judgeReason": "意味は伝わるが主語Tomorrowは不自然でItが適切。引用符も余分。",
+          "score": 65.2
+        },
+        {
+          "itemId": "trans-2",
+          "category": "translation",
+          "prompt": "次の文を英語に翻訳してください。訳文だけを答えてください。\n「この商品は来週から全国の店舗で販売されます。」",
+          "response": "This product will be sold in all stores nationwide starting next week.",
+          "rule": 0.954,
+          "checks": [
+            {
+              "type": "english",
+              "score": 1.0
+            },
+            {
+              "type": "chrf",
+              "score": 0.908
+            }
+          ],
+          "judge": 9,
+          "judgeReason": "意味を正確に保ち自然な英語。「all」と「nationwide」がやや冗長だが問題は小さい。",
+          "score": 91.5
+        },
+        {
+          "itemId": "trans-3",
+          "category": "translation",
+          "prompt": "Translate the following sentence into Japanese. Answer with the translation only.\n\"The meeting has been postponed until further notice.\"",
+          "response": "会議は今後通知まで延期されます。",
+          "rule": 0.668,
+          "checks": [
+            {
+              "type": "japanese",
+              "score": 1.0
+            },
+            {
+              "type": "chrf",
+              "score": 0.336
+            }
+          ],
+          "judge": 5,
+          "judgeReason": "意味は概ね伝わるが「今後通知まで」が不自然で、時制も完了から未来へずれている。",
+          "score": 53.4
+        },
+        {
+          "itemId": "trans-4",
+          "category": "translation",
+          "prompt": "Translate the following sentence into Japanese. Answer with the translation only.\n\"Please make sure to turn off the lights when you leave the room.\"",
+          "response": "部屋を離れたときにライトを消してください。",
+          "rule": 0.701,
+          "checks": [
+            {
+              "type": "japanese",
+              "score": 1.0
+            },
+            {
+              "type": "chrf",
+              "score": 0.402
+            }
+          ],
+          "judge": 5,
+          "judgeReason": "「必ず」が欠落し、「離れたときに」は退出後の意味になり不自然。「ライト」も硬い。",
+          "score": 54.7
+        },
+        {
+          "itemId": "trans-5",
+          "category": "translation",
+          "prompt": "次の文を英語に翻訳してください。訳文だけを答えてください。\n「お忙しいところ恐れ入りますが、ご確認をお願いいたします。」",
+          "response": "\"I'm sorry, but I'm busy. Could you please check?\"",
+          "rule": 0.735,
+          "checks": [
+            {
+              "type": "english",
+              "score": 1.0
+            },
+            {
+              "type": "chrf",
+              "score": 0.471
+            }
+          ],
+          "judge": 2,
+          "judgeReason": "「お忙しいところ」が話し手の多忙と誤訳され意味が逆転。敬語の丁寧さも失われている。",
+          "score": 36.1
+        },
+        {
+          "itemId": "code-1",
+          "category": "code",
+          "prompt": "Pythonで、整数のリストを受け取り偶数だけを返す関数 filter_even(numbers) を書いてください。",
+          "response": "```python\ndef filter_even(numbers):\n    return [n for n in numbers if n % 2 == 0]\n```\n\nこの関数はリスト comprehension を使って、偶数のみを抽出します。",
+          "rule": 0.667,
+          "checks": [
+            {
+              "type": "codeBlock",
+              "score": 1.0
+            },
+            {
+              "type": "codeContains",
+              "score": 1.0
+            },
+            {
+              "type": "pythonParses",
+              "score": 0.0
+            }
+          ],
+          "judge": 8,
+          "judgeReason": "コードは正確で簡潔。説明が短く「リスト comprehension」の和英混在がやや不自然。",
+          "score": 73.3
+        },
+        {
+          "itemId": "code-2",
+          "category": "code",
+          "prompt": "JavaScriptで、文字列を逆順にする関数 reverseString(s) を書いてください。",
+          "response": "```javascript\nfunction reverseString(s) {\n  let reversed = '';\n  for (let i = s.length - 1; i >= 0; i--) {\n    reversed += s[i];\n  }\n  return reversed;\n}\n```\n\nこの関数は文字列 `s` の各文字を最後から先に並べて逆順の結果を返します。",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "codeBlock",
+              "score": 1.0
+            },
+            {
+              "type": "codeContains",
+              "score": 1.0
+            }
+          ],
+          "judge": 8,
+          "judgeReason": "正しく動作し説明も自然だが、サロゲートペア非対応や説明の簡潔すぎる点が惜しい。",
+          "score": 86.7
+        },
+        {
+          "itemId": "code-3",
+          "category": "code",
+          "prompt": "Pythonで、辞書のリスト people を 'age' キーの昇順に並べ替えるコードを書いてください。",
+          "response": "```python\npeople.sort(key=lambda x: x['age'])\n```\n\nこれで `people` のリストが 'age' キーの昇順に並びます。",
+          "rule": 0.667,
+          "checks": [
+            {
+              "type": "codeBlock",
+              "score": 1.0
+            },
+            {
+              "type": "codeContains",
+              "score": 1.0
+            },
+            {
+              "type": "pythonParses",
+              "score": 0.0
+            }
+          ],
+          "judge": 7,
+          "judgeReason": "sortとkey引数の使い方は正確だが、sortedとの違いや例がなく説明がやや簡素。",
+          "score": 66.7
+        },
+        {
+          "itemId": "code-4",
+          "category": "code",
+          "prompt": "次のPythonコードの誤りを直して、修正後のコードを示してください。\n\n```python\ndef add(a, b)\n    return a + b\n```",
+          "response": "```python\ndef add(a, b):\n    return a + b\n```\n\nこのコードは正しいです。もし関数の名前やパラメータの定義に変更が必要であれば、詳細を教えてください。",
+          "rule": 0.667,
+          "checks": [
+            {
+              "type": "codeBlock",
+              "score": 1.0
+            },
+            {
+              "type": "codeContains",
+              "score": 1.0
+            },
+            {
+              "type": "pythonParses",
+              "score": 0.0
+            }
+          ],
+          "judge": 5,
+          "judgeReason": "コロンは正しく補ったが誤りの指摘がなく、「正しいです」という説明が紛らわしい。",
+          "score": 53.3
+        },
+        {
+          "itemId": "code-5",
+          "category": "code",
+          "prompt": "SQLで、users テーブルから age が20以上のユーザーの name を取得するクエリを書いてください。",
+          "response": "```sql\nSELECT name FROM users WHERE age >= 20;\n```\nこのクエリは、age が20以上であるユーザーについてnameを返します。",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "codeContains",
+              "score": 1.0
+            }
+          ],
+          "judge": 9,
+          "judgeReason": "正しいSQLで条件も的確。説明は簡潔で自然だが、やや補足が少ない。",
+          "score": 93.3
+        }
+      ]
+    }
+  ]
+}

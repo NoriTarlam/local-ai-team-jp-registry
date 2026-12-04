@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "revision": 49,
-  "publishedAt": "2026-11-26T21:08:39Z",
+  "revision": 57,
+  "publishedAt": "2026-12-04T01:53:26.515155+00:00",
   "models": [
     {
       "id": "qwen2.5-0.5b-instruct",
@@ -1467,6 +1467,115 @@
       ]
     },
     {
+      "id": "gemma-2-2b-jpn-it",
+      "name": {
+        "ja": "Gemma 2 2B JPN",
+        "en": "Gemma 2 2B JPN"
+      },
+      "description": {
+        "ja": "Google が日本語向けに調整した小型モデルです。短い文の作成や言い換えが中心で、読み・計算・日付は間違えやすいです。",
+        "en": "Google's small model tuned for Japanese. Best for short writing and rephrasing; it often gets readings, arithmetic and dates wrong."
+      },
+      "developer": "Google",
+      "origin": "overseas",
+      "version": "6b046bbc091084a1ec89fe03e58871fde10868eb",
+      "releasedAt": "2024-10-03",
+      "parameterCount": 2600000000,
+      "languages": [
+        "ja",
+        "en"
+      ],
+      "tags": [
+        "balanced"
+      ],
+      "purposes": [
+        "chat"
+      ],
+      "license": {
+        "id": "gemma-terms",
+        "name": "Gemma Terms of Use / Prohibited Use Policy",
+        "version": "2026-04-01",
+        "url": "https://ai.google.dev/gemma/terms",
+        "commercialUse": "restricted",
+        "redistribution": true,
+        "modification": true,
+        "attributionRequired": true,
+        "requiresUserAcceptance": true,
+        "reviewed": true,
+        "localizedNotice": {
+          "ja": "Gemma 2 2B JPNはGemma利用条件と禁止利用ポリシーに従う必要があります。禁止利用ポリシー: https://ai.google.dev/gemma/prohibited_use_policy",
+          "en": "Gemma 2 2B JPN requires compliance with the Gemma Terms of Use and the Prohibited Use Policy: https://ai.google.dev/gemma/prohibited_use_policy"
+        }
+      },
+      "artifacts": [
+        {
+          "id": "gemma-2-2b-jpn-it-q4km-gguf",
+          "format": "gguf",
+          "quantization": "Q4_K_M",
+          "capabilities": [
+            "text",
+            "streaming"
+          ],
+          "estimatedRamBytes": 2400000000,
+          "maxContext": 2048,
+          "kvCacheBytesPerToken": 106496,
+          "files": [
+            {
+              "role": "weights",
+              "fileName": "model.gguf",
+              "url": "https://huggingface.co/bartowski/gemma-2-2b-jpn-it-GGUF/resolve/bd1518c8610c36695a89c3d7df74ae8bf61e72c2/gemma-2-2b-jpn-it-Q4_K_M.gguf",
+              "sizeBytes": 1708583072,
+              "sha256": "6da585d534fc1b02e6eedeb844c77aecbea6a45df8a1ef1ba3624d62b09b7af3",
+              "license": {
+                "id": "gemma-terms",
+                "name": "Gemma Terms of Use / Prohibited Use Policy",
+                "version": "2026-04-01",
+                "url": "https://ai.google.dev/gemma/terms",
+                "commercialUse": "restricted",
+                "redistribution": true,
+                "modification": true,
+                "attributionRequired": true,
+                "requiresUserAcceptance": true,
+                "reviewed": true,
+                "localizedNotice": {
+                  "ja": "Gemma 2 2B JPNはGemma利用条件と禁止利用ポリシーに従う必要があります。禁止利用ポリシー: https://ai.google.dev/gemma/prohibited_use_policy",
+                  "en": "Gemma 2 2B JPN requires compliance with the Gemma Terms of Use and the Prohibited Use Policy: https://ai.google.dev/gemma/prohibited_use_policy"
+                }
+              }
+            }
+          ],
+          "support": [
+            {
+              "runtime": "llamaCpp",
+              "platform": "ios",
+              "status": "verified",
+              "deviceModels": [
+                "iPhone19,2",
+                "iPhone17,5"
+              ],
+              "knownIssues": [
+                {
+                  "ja": "実機で動作は確認していますが、読み・計算・日付の誤りが多く、安全に関わる助言も誤ることがあります。重要な判断には使わないでください。",
+                  "en": "It runs on a physical device, but makes frequent errors in readings, arithmetic and dates, and can give wrong safety advice. Do not rely on it for important decisions."
+                },
+                {
+                  "ja": "一部の機種では生成が遅く、長く使うと本体が熱くなりやすいです。熱くなったら会話を止めて休ませてください。",
+                  "en": "On some devices it generates slowly and the device can get hot with long use. If it gets hot, stop the chat and let it cool down."
+                }
+              ]
+            }
+          ],
+          "requires": [
+            "deviceModelsV1"
+          ],
+          "accelerators": [
+            "cpu",
+            "gpu"
+          ]
+        }
+      ]
+    },
+    {
       "id": "qwen3-0.6b",
       "name": {
         "ja": "Qwen3 0.6B",
@@ -1513,7 +1622,7 @@
             "text",
             "streaming"
           ],
-          "estimatedRamBytes": 490000000,
+          "estimatedRamBytes": 3500000000,
           "maxContext": 4096,
           "japaneseCharsPerToken": 1.37,
           "kvCacheBytesPerToken": 12288,
@@ -1531,11 +1640,21 @@
               "runtime": "liteRt",
               "platform": "android",
               "status": "verified",
-              "referenceDecodeTokensPerSec": 20.3
+              "referenceDecodeTokensPerSec": 20.3,
+              "knownIssues": [
+                {
+                  "ja": "約6GBのメモリを搭載した検証端末では、読み込み中にメモリ不足でアプリが終了しました。読み込み時の増加を含めて必要メモリを安全側に見積もっています。約8GBの検証端末では文章回答を確認済みです（2026年10月28日）。",
+                  "en": "On a test device with roughly 6 GB of RAM, the app was reclaimed for low memory while loading. The memory estimate now includes conservative room for loading. Text generation was checked on a roughly 8 GB test device (2026-10-28)."
+                }
+              ],
+              "minDeviceRamBytes": 7000000000
             }
           ],
           "accelerators": [
             "cpu"
+          ],
+          "requires": [
+            "minDeviceRamBytes"
           ]
         }
       ],
@@ -1897,11 +2016,21 @@
               "runtime": "mlc",
               "platform": "android",
               "status": "verified",
-              "referenceDecodeTokensPerSec": 6.1
+              "referenceDecodeTokensPerSec": 6.1,
+              "minDeviceRamBytes": 7000000000,
+              "knownIssues": [
+                {
+                  "ja": "約6GBの検証端末では読み込み中にメモリ不足でアプリが終了したため、十分なメモリを持つ端末に限定しています。約8GBの検証端末でも連続生成中にメモリ制御で停止した試行があります（2026年10月28日）。",
+                  "en": "Loading was reclaimed for low memory on a roughly 6 GB test device, so this path requires a device with more memory. A repeated-generation run on a roughly 8 GB test device also stopped under resource control (2026-10-28)."
+                }
+              ]
             }
           ],
           "accelerators": [
             "gpu"
+          ],
+          "requires": [
+            "minDeviceRamBytes"
           ]
         }
       ],
@@ -2872,6 +3001,116 @@
       ]
     },
     {
+      "id": "lfm3-1.7b",
+      "name": {
+        "ja": "LFM3 1.7B",
+        "en": "LFM3 1.7B"
+      },
+      "description": {
+        "ja": "Liquid AI の小型モデルです。日本語を含む16言語に対応し、動作は速めですが、指示した形式を守らず説明を足すことが多いです。",
+        "en": "Liquid AI's small model. It supports 16 languages including Japanese and runs fast, but often ignores the requested format and adds explanations."
+      },
+      "developer": "Liquid AI",
+      "origin": "overseas",
+      "version": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+      "releasedAt": "2026-10-27",
+      "parameterCount": 1700000000,
+      "languages": [
+        "ja",
+        "en"
+      ],
+      "tags": [
+        "fast"
+      ],
+      "purposes": [
+        "chat"
+      ],
+      "license": {
+        "id": "lfm-open-license-1.0",
+        "name": "LFM Open License",
+        "version": "1.0",
+        "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/blob/cd0c74c575b5c416f3011b5b4c298077f26ca8c2/LICENSE",
+        "commercialUse": "restricted",
+        "redistribution": true,
+        "modification": true,
+        "attributionRequired": true,
+        "requiresUserAcceptance": true,
+        "reviewed": true,
+        "notice": "年間売上が1000万米ドルを超える組織は、商用利用ができません。個人利用と、それ以下の規模の組織の利用は認められています。",
+        "localizedNotice": {
+          "ja": "年間売上が1000万米ドルを超える組織は、商用利用ができません。個人利用と、それ以下の規模の組織の利用は認められています。",
+          "en": "Organizations with annual revenue over US$10 million may not use it commercially. Personal use, and use by smaller organizations, is permitted."
+        }
+      },
+      "artifacts": [
+        {
+          "id": "lfm3-1.7b-qad-q4_0-gguf",
+          "format": "gguf",
+          "quantization": "Q4_0",
+          "capabilities": [
+            "text",
+            "streaming"
+          ],
+          "estimatedRamBytes": 1800000000,
+          "maxContext": 2048,
+          "kvCacheBytesPerToken": 22528,
+          "files": [
+            {
+              "role": "weights",
+              "fileName": "model.gguf",
+              "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/cd0c74c575b5c416f3011b5b4c298077f26ca8c2/LFM3-1.7B-QAD-Q4_0.gguf",
+              "sizeBytes": 1049615680,
+              "sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
+              "license": {
+                "id": "lfm-open-license-1.0",
+                "name": "LFM Open License",
+                "version": "1.0",
+                "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/blob/cd0c74c575b5c416f3011b5b4c298077f26ca8c2/LICENSE",
+                "commercialUse": "restricted",
+                "redistribution": true,
+                "modification": true,
+                "attributionRequired": true,
+                "requiresUserAcceptance": true,
+                "reviewed": true,
+                "notice": "年間売上が1000万米ドルを超える組織は、商用利用ができません。個人利用と、それ以下の規模の組織の利用は認められています。",
+                "localizedNotice": {
+                  "ja": "年間売上が1000万米ドルを超える組織は、商用利用ができません。個人利用と、それ以下の規模の組織の利用は認められています。",
+                  "en": "Organizations with annual revenue over US$10 million may not use it commercially. Personal use, and use by smaller organizations, is permitted."
+                }
+              }
+            }
+          ],
+          "support": [
+            {
+              "runtime": "llamaCpp",
+              "platform": "ios",
+              "status": "experimental",
+              "deviceModels": [
+                "iPhone19,2"
+              ],
+              "knownIssues": [
+                {
+                  "ja": "読み・時刻の計算・日付の誤りが多く、「数字だけ」などの形式の指示を守らないことがあります。重要な判断には使わないでください。",
+                  "en": "It often gets readings, time arithmetic and dates wrong, and may ignore format instructions such as \"numbers only\". Do not rely on it for important decisions."
+                },
+                {
+                  "ja": "長く使うと本体が熱くなりやすいです。熱くなったら会話を止めて休ませてください。",
+                  "en": "The device can get hot with long use. If it gets hot, stop the chat and let it cool down."
+                }
+              ]
+            }
+          ],
+          "requires": [
+            "deviceModelsV1"
+          ],
+          "accelerators": [
+            "cpu",
+            "gpu"
+          ]
+        }
+      ]
+    },
+    {
       "id": "lfm2.5-vl-1.6b",
       "name": {
         "ja": "LFM2.5-VL 1.6B",
@@ -2994,6 +3233,205 @@
           "runtime": "liteRt",
           "quantization": "INT4",
           "evaluatedAt": "2026-09-24",
+          "method": "core-eval-v1（30問・6カテゴリ） / ルール採点40%＋claude-opus-5-5 による判定60%（Claude Code 経由） / Android 17 (API 37)・RAM 8GB の実機でアプリと同じ実行環境・temperature 0 で生成",
+          "evalSet": "core-eval-v1",
+          "judgeModel": "claude-opus-5-5",
+          "device": "Android 17 (API 37)・RAM 8GB の端末",
+          "evidenceUrl": "https://github.com/NoriTarlam/local-ai-team-jp-registry/tree/main/eval"
+        }
+      ]
+    },
+    {
+      "id": "lfm3-vl-2b",
+      "name": {
+        "ja": "LFM3-VL 2B（画像対応）",
+        "en": "LFM3-VL 2B (Vision)"
+      },
+      "description": {
+        "ja": "Liquid AI の LFM3 に画像の読み取り機能を加えたモデルです。写真や書類について質問できます。画像処理用のファイルが加わるため、ダウンロードと必要メモリが増えます。",
+        "en": "Liquid AI's LFM3 with image understanding. Ask about photos and documents. The extra vision file increases the download and memory use."
+      },
+      "developer": "Liquid AI",
+      "origin": "overseas",
+      "version": "1add221a5ea6c047fcf1eaaf2d247939d7cf8849",
+      "releasedAt": "2026-10-27",
+      "parameterCount": 1920000000,
+      "languages": [
+        "ja",
+        "en"
+      ],
+      "tags": [
+        "balanced"
+      ],
+      "purposes": [
+        "chat"
+      ],
+      "license": {
+        "id": "lfm-open-license-1.0",
+        "name": "LFM Open License",
+        "version": "1.0",
+        "url": "https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/blob/1add221a5ea6c047fcf1eaaf2d247939d7cf8849/LICENSE",
+        "commercialUse": "restricted",
+        "redistribution": true,
+        "modification": true,
+        "attributionRequired": true,
+        "requiresUserAcceptance": true,
+        "reviewed": true,
+        "notice": "年間売上が1000万米ドルを超える組織は、商用利用ができません。個人利用と、それ以下の規模の組織の利用は認められています。",
+        "localizedNotice": {
+          "ja": "年間売上が1000万米ドルを超える組織は、商用利用ができません。個人利用と、それ以下の規模の組織の利用は認められています。",
+          "en": "Organizations with annual revenue over US$10 million may not use it commercially. Personal use, and use by smaller organizations, is permitted."
+        }
+      },
+      "artifacts": [
+        {
+          "id": "lfm3-vl-2b-qad-q4_0-gguf",
+          "format": "gguf",
+          "quantization": "Q4_0",
+          "capabilities": [
+            "text",
+            "streaming",
+            "vision"
+          ],
+          "estimatedRamBytes": 1900000000,
+          "maxContext": 4096,
+          "kvCacheBytesPerToken": 22528,
+          "files": [
+            {
+              "role": "weights",
+              "fileName": "model.gguf",
+              "url": "https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/1add221a5ea6c047fcf1eaaf2d247939d7cf8849/LFM3-VL-2B-QAD-Q4_0.gguf",
+              "sizeBytes": 1049615648,
+              "sha256": "621c455376cb96a20891697deb9975c6fb47dd5ea98ed3ad1f3b7e8f24f0b1e6",
+              "license": {
+                "id": "lfm-open-license-1.0",
+                "name": "LFM Open License",
+                "version": "1.0",
+                "url": "https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/blob/1add221a5ea6c047fcf1eaaf2d247939d7cf8849/LICENSE",
+                "commercialUse": "restricted",
+                "redistribution": true,
+                "modification": true,
+                "attributionRequired": true,
+                "requiresUserAcceptance": true,
+                "reviewed": true,
+                "notice": "年間売上が1000万米ドルを超える組織は、商用利用ができません。個人利用と、それ以下の規模の組織の利用は認められています。",
+                "localizedNotice": {
+                  "ja": "年間売上が1000万米ドルを超える組織は、商用利用ができません。個人利用と、それ以下の規模の組織の利用は認められています。",
+                  "en": "Organizations with annual revenue over US$10 million may not use it commercially. Personal use, and use by smaller organizations, is permitted."
+                }
+              }
+            },
+            {
+              "role": "projector",
+              "fileName": "mmproj.gguf",
+              "url": "https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/1add221a5ea6c047fcf1eaaf2d247939d7cf8849/mmproj-LFM3-VL-2B-Q8_0.gguf",
+              "sizeBytes": 203031872,
+              "sha256": "c5c5b58d544a18da919172d2d0368090ea1a4a351b6feb7f8a326a264a5918ab",
+              "license": {
+                "id": "lfm-open-license-1.0",
+                "name": "LFM Open License",
+                "version": "1.0",
+                "url": "https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/blob/1add221a5ea6c047fcf1eaaf2d247939d7cf8849/LICENSE",
+                "commercialUse": "restricted",
+                "redistribution": true,
+                "modification": true,
+                "attributionRequired": true,
+                "requiresUserAcceptance": true,
+                "reviewed": true,
+                "notice": "年間売上が1000万米ドルを超える組織は、商用利用ができません。個人利用と、それ以下の規模の組織の利用は認められています。",
+                "localizedNotice": {
+                  "ja": "年間売上が1000万米ドルを超える組織は、商用利用ができません。個人利用と、それ以下の規模の組織の利用は認められています。",
+                  "en": "Organizations with annual revenue over US$10 million may not use it commercially. Personal use, and use by smaller organizations, is permitted."
+                }
+              }
+            }
+          ],
+          "support": [
+            {
+              "runtime": "llamaCpp",
+              "platform": "ios",
+              "status": "experimental",
+              "deviceModels": [
+                "iPhone19,2",
+                "iPhone17,5"
+              ],
+              "knownIssues": [
+                {
+                  "ja": "文章での受け答えは、もとの LFM3 と同じく形式の指示を守らないことがあります。",
+                  "en": "Like LFM3, its written answers may ignore format instructions."
+                },
+                {
+                  "ja": "長く使うと本体が熱くなりやすいです。熱くなったら会話を止めて休ませてください。",
+                  "en": "The device can get hot with long use. If it gets hot, stop the chat and let it cool down."
+                }
+              ]
+            },
+            {
+              "runtime": "llamaCpp",
+              "platform": "android",
+              "status": "experimental",
+              "referenceDecodeTokensPerSec": 13.0,
+              "knownIssues": [
+                {
+                  "ja": "文章での受け答えは、もとの LFM3 と同じく形式の指示を守らないことがあります。",
+                  "en": "Like LFM3, its written answers may ignore format instructions."
+                },
+                {
+                  "ja": "検証した端末では、画像を付けると最初の返事まで12秒ほどかかります。",
+                  "en": "On the test device, attaching an image delays the first reply by about 12 seconds."
+                }
+              ]
+            }
+          ],
+          "requires": [
+            "deviceModelsV1"
+          ],
+          "accelerators": [
+            "cpu",
+            "gpu"
+          ]
+        }
+      ],
+      "japaneseScores": [
+        {
+          "overall": 58,
+          "categories": {
+            "conversation": 53,
+            "keigo": 32,
+            "summary": 72,
+            "writing": 58,
+            "translation": 60,
+            "code": 75
+          },
+          "scoreVersion": "ja-score-1",
+          "modelVersion": "1add221a5ea6c047fcf1eaaf2d247939d7cf8849",
+          "artifactId": "lfm3-vl-2b-qad-q4_0-gguf",
+          "runtime": "llamaCpp",
+          "quantization": "Q4_0",
+          "evaluatedAt": "2026-12-03",
+          "method": "ja-eval-v1（30問・6カテゴリ） / ルール採点40%＋claude-opus-5-5 による判定60%（Claude Code 経由） / Android 17 (API 37)・RAM 8GB の実機でアプリと同じ実行環境・temperature 0 で生成",
+          "evalSet": "ja-eval-v1",
+          "judgeModel": "claude-opus-5-5",
+          "device": "Android 17 (API 37)・RAM 8GB の端末",
+          "evidenceUrl": "https://github.com/NoriTarlam/local-ai-team-jp-registry/tree/main/eval"
+        }
+      ],
+      "capabilityScores": [
+        {
+          "overall": 59,
+          "categories": {
+            "reasoning": 18,
+            "math": 40,
+            "instruction": 80,
+            "code": 67,
+            "longInput": 91
+          },
+          "scoreVersion": "ja-score-1",
+          "modelVersion": "1add221a5ea6c047fcf1eaaf2d247939d7cf8849",
+          "artifactId": "lfm3-vl-2b-qad-q4_0-gguf",
+          "runtime": "llamaCpp",
+          "quantization": "Q4_0",
+          "evaluatedAt": "2026-12-03",
           "method": "core-eval-v1（30問・6カテゴリ） / ルール採点40%＋claude-opus-5-5 による判定60%（Claude Code 経由） / Android 17 (API 37)・RAM 8GB の実機でアプリと同じ実行環境・temperature 0 で生成",
           "evalSet": "core-eval-v1",
           "judgeModel": "claude-opus-5-5",
@@ -4132,7 +4570,23 @@
               "fileName": "model.gguf",
               "url": "https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct-GGUF/resolve/38c003aaf8be9d17af11dece1fbabeb873c567fa/tinyswallow-1.5b-instruct-q5_k_m.gguf",
               "sizeBytes": 1125051232,
-              "sha256": "85aab0b1776d358eb04e79f47af7856f21ffc60514dad072c97debb94b7782f2"
+              "sha256": "85aab0b1776d358eb04e79f47af7856f21ffc60514dad072c97debb94b7782f2",
+              "license": {
+                "id": "tinyswallow-gemma-terms",
+                "name": "Gemma Terms of Use / Prohibited Use Policy",
+                "version": "2026-04-01",
+                "url": "https://ai.google.dev/gemma/terms",
+                "commercialUse": "restricted",
+                "redistribution": true,
+                "modification": true,
+                "attributionRequired": true,
+                "requiresUserAcceptance": true,
+                "reviewed": true,
+                "localizedNotice": {
+                  "ja": "TinySwallowはApache License 2.0に加え、Gemma利用条件と禁止利用ポリシーに従う必要があります。禁止利用ポリシー: https://ai.google.dev/gemma/prohibited_use_policy\n公式説明: https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct#license",
+                  "en": "TinySwallow requires compliance with Apache License 2.0, Gemma Terms of Use, and the Prohibited Use Policy: https://ai.google.dev/gemma/prohibited_use_policy\nOfficial explanation: https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct#license"
+                }
+              }
             }
           ],
           "support": [
@@ -4145,7 +4599,13 @@
             {
               "runtime": "llamaCpp",
               "platform": "ios",
-              "status": "experimental"
+              "status": "verified",
+              "knownIssues": [
+                {
+                  "ja": "iOS実機2台でCPU動作を確認しています。日本語の自然さや回答の正しさを保証する表示ではありません。",
+                  "en": "CPU execution was checked on two physical iOS devices. This does not guarantee natural Japanese or correct answers."
+                }
+              ]
             },
             {
               "runtime": "llamaCpp",
@@ -4172,7 +4632,23 @@
               "fileName": "mlc-chat-config.json",
               "url": "https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct-q4f32_1-MLC/resolve/773245ee7c19838e315b18a6d6311ebcd6bf684d/mlc-chat-config.json",
               "sizeBytes": 2111,
-              "sha256": "75b3b17b1b6bf967f89ecefb439f3f15b4619738c6eb9fb12930002e6621405e"
+              "sha256": "75b3b17b1b6bf967f89ecefb439f3f15b4619738c6eb9fb12930002e6621405e",
+              "license": {
+                "id": "tinyswallow-gemma-terms",
+                "name": "Gemma Terms of Use / Prohibited Use Policy",
+                "version": "2026-04-01",
+                "url": "https://ai.google.dev/gemma/terms",
+                "commercialUse": "restricted",
+                "redistribution": true,
+                "modification": true,
+                "attributionRequired": true,
+                "requiresUserAcceptance": true,
+                "reviewed": true,
+                "localizedNotice": {
+                  "ja": "TinySwallowはApache License 2.0に加え、Gemma利用条件と禁止利用ポリシーに従う必要があります。禁止利用ポリシー: https://ai.google.dev/gemma/prohibited_use_policy\n公式説明: https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct#license",
+                  "en": "TinySwallow requires compliance with Apache License 2.0, Gemma Terms of Use, and the Prohibited Use Policy: https://ai.google.dev/gemma/prohibited_use_policy\nOfficial explanation: https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct#license"
+                }
+              }
             },
             {
               "role": "config",
@@ -4664,8 +5140,8 @@
         "en": "PLaMo 2 1B"
       },
       "description": {
-        "ja": "Preferred Networks が日本語で学習させたモデルです。国産の実行環境に近い構成です。",
-        "en": "A model trained on Japanese by Preferred Networks."
+        "ja": "Preferred Networks系の日本語・英語の基礎モデルです。会話の指示に従う調整はされておらず、チャット回答には制約があります。",
+        "en": "A Japanese and English base model from the Preferred Networks group. It has not been instruction-tuned for conversation, which limits its chat responses."
       },
       "developer": "Preferred Networks",
       "origin": "domestic",
@@ -4721,19 +5197,34 @@
               "platform": "android",
               "status": "experimental",
               "knownIssues": [
-                "このファイルは会話形式の設定が合っておらず、回答が空になったり途中で止まったりします（2026年9月19日 実機確認）。"
+                {
+                  "ja": "会話向けの指示調整がされていない基礎モデルです。質問の繰り返し、特殊文字の出力、空回答などがあり、会話形式の設定変更だけで改善するとは確認できていません（2026年10月28日追加確認）。",
+                  "en": "This is a base model without conversational instruction tuning. Repeated prompts, special-token output and empty responses have been observed; changing the chat format alone has not been shown to resolve them (additional check on 2026-10-28)."
+                }
               ],
               "referenceDecodeTokensPerSec": 15.9
             },
             {
               "runtime": "llamaCpp",
               "platform": "ios",
-              "status": "experimental"
+              "status": "experimental",
+              "knownIssues": [
+                {
+                  "ja": "会話向けの指示調整がされていない基礎モデルです。質問の繰り返し、特殊文字の出力、空回答などがあり、会話形式の設定変更だけで改善するとは確認できていません（2026年10月28日追加確認）。",
+                  "en": "This is a base model without conversational instruction tuning. Repeated prompts, special-token output and empty responses have been observed; changing the chat format alone has not been shown to resolve them (additional check on 2026-10-28)."
+                }
+              ]
             },
             {
               "runtime": "llamaCpp",
               "platform": "macos",
-              "status": "experimental"
+              "status": "experimental",
+              "knownIssues": [
+                {
+                  "ja": "会話向けの指示調整がされていない基礎モデルです。質問の繰り返し、特殊文字の出力、空回答などがあり、会話形式の設定変更だけで改善するとは確認できていません（2026年10月28日追加確認）。",
+                  "en": "This is a base model without conversational instruction tuning. Repeated prompts, special-token output and empty responses have been observed; changing the chat format alone has not been shown to resolve them (additional check on 2026-10-28)."
+                }
+              ]
             }
           ]
         }
@@ -4783,6 +5274,127 @@
           "judgeModel": "claude-opus-5-5",
           "device": "Android 17 (API 37)・RAM 8GB の端末",
           "evidenceUrl": "https://github.com/NoriTarlam/local-ai-team-jp-registry/tree/main/eval"
+        }
+      ]
+    },
+    {
+      "id": "plamo-3-translate-0.8b",
+      "name": {
+        "ja": "PLaMo 3 Translate 0.8B（翻訳専用）",
+        "en": "PLaMo 3 Translate 0.8B (translation only)"
+      },
+      "description": {
+        "ja": "Preferred Networks の翻訳専用モデルです。翻訳画面で日本語と英語を訳します。会話には使えません。小さく速く、自然な訳文を出します。",
+        "en": "Preferred Networks' translation-only model. It translates between Japanese and English on the translate screen and cannot chat. Small, fast, and produces natural translations."
+      },
+      "developer": "Preferred Networks",
+      "origin": "domestic",
+      "version": "7de4409f84a9d70e3a5e87b81e84883d49f77b58",
+      "releasedAt": "2026-11-05",
+      "parameterCount": 890000000,
+      "languages": [
+        "ja",
+        "en"
+      ],
+      "tags": [
+        "japanese",
+        "fast"
+      ],
+      "purposes": [
+        "translation"
+      ],
+      "license": {
+        "id": "plamo-community-license",
+        "name": "PLaMo Community License",
+        "version": "2026-11-17",
+        "url": "https://huggingface.co/pfnet/plamo-3-translate-0.8b-GGUF/blob/7de4409f84a9d70e3a5e87b81e84883d49f77b58/LICENSE/ja",
+        "commercialUse": "restricted",
+        "redistribution": true,
+        "modification": false,
+        "attributionRequired": true,
+        "requiresUserAcceptance": true,
+        "reviewed": true,
+        "notice": "Built with PLaMo。Preferred Networks の PLaMo コミュニティライセンスです。このモデルは Chiko の翻訳画面の中だけで、翻訳のために使ってください。モデルを改変すること、第三者へ渡すこと、アプリから取り出して他のソフトで動かすこと、訳文をAIの学習に使うこと（学習用として第三者へ渡すことを含む）、これらの制限を技術的に回避することはできません。訳文を公開するときはライセンス第5条に従い、法令違反・犯罪・他者の権利侵害・名誉や信用を損なう行為・PFN の公式見解と誤解させる情報や虚偽の情報の発信には使わないでください。訳文を法律・医療・金融や人の評価など重要な判断の唯一の根拠にしないでください。PFN はモデルについて一切保証せず、責任を負わず、PFN に請求しないことに同意したものとみなされます。",
+        "localizedNotice": {
+          "ja": "Built with PLaMo。Preferred Networks の PLaMo コミュニティライセンスです。このモデルは Chiko の翻訳画面の中だけで、翻訳のために使ってください。モデルを改変すること、第三者へ渡すこと、アプリから取り出して他のソフトで動かすこと、訳文をAIの学習に使うこと（学習用として第三者へ渡すことを含む）、これらの制限を技術的に回避することはできません。訳文を公開するときはライセンス第5条に従い、法令違反・犯罪・他者の権利侵害・名誉や信用を損なう行為・PFN の公式見解と誤解させる情報や虚偽の情報の発信には使わないでください。訳文を法律・医療・金融や人の評価など重要な判断の唯一の根拠にしないでください。PFN はモデルについて一切保証せず、責任を負わず、PFN に請求しないことに同意したものとみなされます。",
+          "en": "Built with PLaMo. This is the Preferred Networks PLaMo Community License. Use this model only on Chiko's translate screen, for translation. You may not modify it, give it to anyone else, extract it from the app or run it in other software, use its translations to train AI models (or give them to others for training), or get around these restrictions technically. When publishing translations, follow Article 5 of the license, and do not use it for anything illegal or criminal, infringing others' rights, damaging anyone's reputation, implying PFN's official views, or spreading false information. Do not use translations as the sole basis for legal, medical, financial or other important decisions, or for evaluating people. PFN gives no warranty for the model and accepts no liability, and you agree not to make claims against PFN."
+        }
+      },
+      "artifacts": [
+        {
+          "id": "plamo-3-translate-0.8b-q4km-gguf",
+          "format": "gguf",
+          "quantization": "Q4_K_M",
+          "capabilities": [
+            "translation",
+            "streaming"
+          ],
+          "estimatedRamBytes": 1000000000,
+          "maxContext": 2048,
+          "kvCacheBytesPerToken": 8192,
+          "files": [
+            {
+              "role": "weights",
+              "fileName": "model.gguf",
+              "url": "https://huggingface.co/pfnet/plamo-3-translate-0.8b-GGUF/resolve/7de4409f84a9d70e3a5e87b81e84883d49f77b58/plamo-3-translate-0.8b-Q4_K_M.gguf",
+              "sizeBytes": 573126848,
+              "sha256": "70891ec70dc7ab4205745a38307867c2881b99239f20327927633abfe4bc9ec6",
+              "license": {
+                "id": "plamo-community-license",
+                "name": "PLaMo Community License",
+                "version": "2026-11-17",
+                "url": "https://huggingface.co/pfnet/plamo-3-translate-0.8b-GGUF/blob/7de4409f84a9d70e3a5e87b81e84883d49f77b58/LICENSE/ja",
+                "commercialUse": "restricted",
+                "redistribution": true,
+                "modification": false,
+                "attributionRequired": true,
+                "requiresUserAcceptance": true,
+                "reviewed": true,
+                "notice": "Built with PLaMo。Preferred Networks の PLaMo コミュニティライセンスです。このモデルは Chiko の翻訳画面の中だけで、翻訳のために使ってください。モデルを改変すること、第三者へ渡すこと、アプリから取り出して他のソフトで動かすこと、訳文をAIの学習に使うこと（学習用として第三者へ渡すことを含む）、これらの制限を技術的に回避することはできません。訳文を公開するときはライセンス第5条に従い、法令違反・犯罪・他者の権利侵害・名誉や信用を損なう行為・PFN の公式見解と誤解させる情報や虚偽の情報の発信には使わないでください。訳文を法律・医療・金融や人の評価など重要な判断の唯一の根拠にしないでください。PFN はモデルについて一切保証せず、責任を負わず、PFN に請求しないことに同意したものとみなされます。",
+                "localizedNotice": {
+                  "ja": "Built with PLaMo。Preferred Networks の PLaMo コミュニティライセンスです。このモデルは Chiko の翻訳画面の中だけで、翻訳のために使ってください。モデルを改変すること、第三者へ渡すこと、アプリから取り出して他のソフトで動かすこと、訳文をAIの学習に使うこと（学習用として第三者へ渡すことを含む）、これらの制限を技術的に回避することはできません。訳文を公開するときはライセンス第5条に従い、法令違反・犯罪・他者の権利侵害・名誉や信用を損なう行為・PFN の公式見解と誤解させる情報や虚偽の情報の発信には使わないでください。訳文を法律・医療・金融や人の評価など重要な判断の唯一の根拠にしないでください。PFN はモデルについて一切保証せず、責任を負わず、PFN に請求しないことに同意したものとみなされます。",
+                  "en": "Built with PLaMo. This is the Preferred Networks PLaMo Community License. Use this model only on Chiko's translate screen, for translation. You may not modify it, give it to anyone else, extract it from the app or run it in other software, use its translations to train AI models (or give them to others for training), or get around these restrictions technically. When publishing translations, follow Article 5 of the license, and do not use it for anything illegal or criminal, infringing others' rights, damaging anyone's reputation, implying PFN's official views, or spreading false information. Do not use translations as the sole basis for legal, medical, financial or other important decisions, or for evaluating people. PFN gives no warranty for the model and accepts no liability, and you agree not to make claims against PFN."
+                }
+              }
+            }
+          ],
+          "support": [
+            {
+              "runtime": "llamaCpp",
+              "platform": "ios",
+              "status": "verified",
+              "deviceModels": [
+                "iPhone19,2",
+                "iPhone17,5"
+              ],
+              "knownIssues": [
+                {
+                  "ja": "訳文が正しいとは限りません。大切な文書は原文と照らし合わせて確認してください。",
+                  "en": "Translations may be wrong. Check important documents against the original."
+                }
+              ]
+            },
+            {
+              "runtime": "llamaCpp",
+              "platform": "android",
+              "status": "verified",
+              "referenceDecodeTokensPerSec": 22.0,
+              "knownIssues": [
+                {
+                  "ja": "訳文が正しいとは限りません。大切な文書は原文と照らし合わせて確認してください。",
+                  "en": "Translations may be wrong. Check important documents against the original."
+                }
+              ]
+            }
+          ],
+          "requires": [
+            "deviceModelsV1",
+            "translationV1"
+          ],
+          "accelerators": [
+            "cpu",
+            "gpu"
+          ]
         }
       ]
     },
@@ -5657,7 +6269,1014 @@
           ]
         }
       ]
+    },
+    {
+      "id": "multilingual-e5-small-coreml",
+      "name": {
+        "ja": "Multilingual E5 small / Core ML",
+        "en": "Multilingual E5 small / Core ML"
+      },
+      "description": {
+        "ja": "検索用です。512トークンを超える文章は分割が必要です。今回の比較ではGPUの方が速い結果でした。 対応確認済み端末はiPhone 18 Proのみです。",
+        "en": "Physically checked on iPhone 18 Pro only. Accuracy is not guaranteed. 512-token embeddings; GPU is the measured Auto preference."
+      },
+      "developer": "intfloat",
+      "origin": "overseas",
+      "version": "coreml-20261106",
+      "parameterCount": 118000000,
+      "languages": [
+        "ja",
+        "en"
+      ],
+      "license": {
+        "id": "mit",
+        "name": "MIT License",
+        "version": "1.0",
+        "url": "https://opensource.org/license/mit",
+        "commercialUse": "allowed",
+        "redistribution": true,
+        "modification": true,
+        "attributionRequired": true,
+        "requiresUserAcceptance": false,
+        "reviewed": true
+      },
+      "tags": [],
+      "knownIssues": [
+        {
+          "ja": "検索用です。512トークンを超える文章は分割が必要です。今回の比較ではGPUの方が速い結果でした。 対応確認済み端末はiPhone 18 Proのみです。",
+          "en": "Physically checked on iPhone 18 Pro only. Accuracy is not guaranteed. 512-token embeddings; GPU is the measured Auto preference."
+        }
+      ],
+      "artifacts": [
+        {
+          "id": "multilingual-e5-small-coreml-v1",
+          "format": "coreml-e5",
+          "quantization": "coreml-fp16",
+          "capabilities": [
+            "embedding"
+          ],
+          "estimatedRamBytes": 800000000,
+          "maxContext": 512,
+          "accelerators": [
+            "cpu",
+            "gpu",
+            "npu"
+          ],
+          "requires": [
+            "coreMlLayoutV1",
+            "deviceModelsV1",
+            "minDeviceRamBytes"
+          ],
+          "files": [
+            {
+              "role": "other",
+              "fileName": "hf_model__sentencepiece.bpe.model",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/e5-512--hf_model__sentencepiece.bpe.model",
+              "sizeBytes": 5069051,
+              "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+            },
+            {
+              "role": "other",
+              "fileName": "hf_model__special_tokens_map.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/e5-512--hf_model__special_tokens_map.json",
+              "sizeBytes": 965,
+              "sha256": "38d989b0fdad0fec0c67c14b1f3c8b68184022cf6d4adc5444526ced8653f738"
+            },
+            {
+              "role": "other",
+              "fileName": "hf_model__tokenizer.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/e5-512--hf_model__tokenizer.json",
+              "sizeBytes": 17082800,
+              "sha256": "cd98e5698b201ba914efb8c18b6709fa8735ab71dcad8d2b431e52e8bf68d932"
+            },
+            {
+              "role": "other",
+              "fileName": "hf_model__tokenizer_config.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/e5-512--hf_model__tokenizer_config.json",
+              "sizeBytes": 1203,
+              "sha256": "dbdcd9767f0481fd8fd8cd6bce3e73dae7f5c44ce22ae1fde00a66498e71b454"
+            },
+            {
+              "role": "other",
+              "fileName": "model.mlpackage__Data__com.apple.CoreML__model.mlmodel",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/e5-512--model.mlpackage__Data__com.apple.CoreML__model.mlmodel",
+              "sizeBytes": 135104,
+              "sha256": "aace727ae418282bf4ec97382402146e0c5c1dbfe90c2c1c106b2568172c0687"
+            },
+            {
+              "role": "weights",
+              "fileName": "model.mlpackage__Data__com.apple.CoreML__weights__weight.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/e5-512--model.mlpackage__Data__com.apple.CoreML__weights__weight.bin",
+              "sizeBytes": 235416192,
+              "sha256": "85f2d1618a9085c27a132955148f72b0223f213e0355f848e53f4da0e2e97d1e"
+            },
+            {
+              "role": "other",
+              "fileName": "model.mlpackage__Manifest.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/e5-512--model.mlpackage__Manifest.json",
+              "sizeBytes": 617,
+              "sha256": "76646b9f2ce42fb8970320f0706810a34aeba0df14ce333769e2cb099c8e9927"
+            },
+            {
+              "role": "other",
+              "fileName": "README.md",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/README.md",
+              "sizeBytes": 3642,
+              "sha256": "7a99b9cef3074e09e76a90ed469f34e5a4c89c9b8874689297d8c9934c0eb1f7"
+            },
+            {
+              "role": "other",
+              "fileName": "LICENSES.md",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/LICENSES.md",
+              "sizeBytes": 952,
+              "sha256": "9f93a22bb5d8b9c9d56d0212718e3a77d0d14d141ca4b6fe952bda64f80f5137"
+            },
+            {
+              "role": "other",
+              "fileName": "LICENSE-E5-MIT.txt",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/LICENSE-E5-MIT.txt",
+              "sizeBytes": 1104,
+              "sha256": "904dc4d8749877f1dba1cda48200d2462dccbeb7c134d5e4ef6fa75e0198c8fe"
+            }
+          ],
+          "support": [
+            {
+              "runtime": "coreMl",
+              "platform": "ios",
+              "status": "verified",
+              "deviceModels": [
+                "iPhone19,2"
+              ],
+              "minDeviceRamBytes": 12000000000,
+              "minRamBytes": 800000000,
+              "maxContext": 512,
+              "knownIssues": [
+                {
+                  "ja": "検索用です。512トークンを超える文章は分割が必要です。今回の比較ではGPUの方が速い結果でした。 対応確認済み端末はiPhone 18 Proのみです。",
+                  "en": "Physically checked on iPhone 18 Pro only. Accuracy is not guaranteed. 512-token embeddings; GPU is the measured Auto preference."
+                }
+              ]
+            }
+          ],
+          "embeddingQueryPrefix": "query: ",
+          "embeddingDocumentPrefix": "passage: "
+        }
+      ]
+    },
+    {
+      "id": "whisper-tiny-coreml",
+      "name": {
+        "ja": "Whisper Tiny / Core ML",
+        "en": "Whisper Tiny / Core ML"
+      },
+      "description": {
+        "ja": "短い合成音声で動作を確認しています。固有名詞や雑音を含む音声の精度は未確認です。 対応確認済み端末はiPhone 18 Proのみです。",
+        "en": "Physically checked on iPhone 18 Pro only. Accuracy is not guaranteed. Noise and proper-name accuracy are unverified."
+      },
+      "developer": "OpenAI / Argmax",
+      "origin": "overseas",
+      "version": "coreml-20261106",
+      "parameterCount": 39000000,
+      "languages": [
+        "ja",
+        "en"
+      ],
+      "license": {
+        "id": "mit",
+        "name": "MIT License",
+        "version": "1.0",
+        "url": "https://github.com/openai/whisper/blob/main/LICENSE",
+        "commercialUse": "allowed",
+        "redistribution": true,
+        "modification": true,
+        "attributionRequired": true,
+        "requiresUserAcceptance": false,
+        "reviewed": true
+      },
+      "tags": [],
+      "knownIssues": [
+        {
+          "ja": "短い合成音声で動作を確認しています。固有名詞や雑音を含む音声の精度は未確認です。 対応確認済み端末はiPhone 18 Proのみです。",
+          "en": "Physically checked on iPhone 18 Pro only. Accuracy is not guaranteed. Noise and proper-name accuracy are unverified."
+        }
+      ],
+      "artifacts": [
+        {
+          "id": "whisper-tiny-coreml-v1",
+          "format": "coreml-whisper",
+          "quantization": "coreml-fp16",
+          "capabilities": [
+            "speechRecognition"
+          ],
+          "estimatedRamBytes": 700000000,
+          "maxContext": 448,
+          "accelerators": [
+            "cpu",
+            "gpu",
+            "npu"
+          ],
+          "requires": [
+            "coreMlLayoutV1",
+            "deviceModelsV1",
+            "minDeviceRamBytes"
+          ],
+          "files": [
+            {
+              "role": "weights",
+              "fileName": "AudioEncoder.mlmodelc__analytics__coremldata.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--AudioEncoder.mlmodelc__analytics__coremldata.bin",
+              "sizeBytes": 243,
+              "sha256": "0b25820e5b2ab0b0686b4bea147fb217d1d1bface45170ff4ffde01fa6864ae2"
+            },
+            {
+              "role": "weights",
+              "fileName": "AudioEncoder.mlmodelc__coremldata.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--AudioEncoder.mlmodelc__coremldata.bin",
+              "sizeBytes": 347,
+              "sha256": "142c33ade402fe41952059f175eb855093dfe09b5d2b84624a31e3a9952ed47d"
+            },
+            {
+              "role": "other",
+              "fileName": "AudioEncoder.mlmodelc__metadata.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--AudioEncoder.mlmodelc__metadata.json",
+              "sizeBytes": 1859,
+              "sha256": "5dde769b4120fb9839440f0968d6da48c7d9027a70f1d73f44cb3257b1093791"
+            },
+            {
+              "role": "other",
+              "fileName": "AudioEncoder.mlmodelc__model.mil",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--AudioEncoder.mlmodelc__model.mil",
+              "sizeBytes": 307978,
+              "sha256": "69048dfa0f9e43591d57e2cad7dbc871159fe884b2d17ae8399921540ecb5809"
+            },
+            {
+              "role": "other",
+              "fileName": "AudioEncoder.mlmodelc__model.mlmodel",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--AudioEncoder.mlmodelc__model.mlmodel",
+              "sizeBytes": 54965,
+              "sha256": "030d64a3ddd296d6f709691a66a870aab7ee9f19e5fe07e8086245fb85302802"
+            },
+            {
+              "role": "weights",
+              "fileName": "AudioEncoder.mlmodelc__weights__weight.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--AudioEncoder.mlmodelc__weights__weight.bin",
+              "sizeBytes": 16422784,
+              "sha256": "bcd0879f6d1c61832765c7ec05d883d0dcbf1504057b13095fd315484196fc5e"
+            },
+            {
+              "role": "weights",
+              "fileName": "MelSpectrogram.mlmodelc__analytics__coremldata.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--MelSpectrogram.mlmodelc__analytics__coremldata.bin",
+              "sizeBytes": 243,
+              "sha256": "7f77e6457285248f99cd7aa3fd4cc2efbb17733e63e7023ac53abe1f95785d07"
+            },
+            {
+              "role": "weights",
+              "fileName": "MelSpectrogram.mlmodelc__coremldata.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--MelSpectrogram.mlmodelc__coremldata.bin",
+              "sizeBytes": 328,
+              "sha256": "dabdc5aa69f6ef4d97dc9499f5c30514e00e96b53b750b33a5a6471363c71662"
+            },
+            {
+              "role": "other",
+              "fileName": "MelSpectrogram.mlmodelc__metadata.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--MelSpectrogram.mlmodelc__metadata.json",
+              "sizeBytes": 1848,
+              "sha256": "f2b08d80d9cdd39fc0ccdbb5fac86a5f8dd9bcaa839706c3568be6fe8abd82d4"
+            },
+            {
+              "role": "other",
+              "fileName": "MelSpectrogram.mlmodelc__model.mil",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--MelSpectrogram.mlmodelc__model.mil",
+              "sizeBytes": 10176,
+              "sha256": "b8063d8e57c113472ac7c2d248e44383568a018978a753c1884ac406b997a374"
+            },
+            {
+              "role": "weights",
+              "fileName": "MelSpectrogram.mlmodelc__weights__weight.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--MelSpectrogram.mlmodelc__weights__weight.bin",
+              "sizeBytes": 354080,
+              "sha256": "5b65b76f4e1dab57239e3946f6ab1314a7d1fdfa114485683dd04476ca62adb6"
+            },
+            {
+              "role": "weights",
+              "fileName": "TextDecoder.mlmodelc__analytics__coremldata.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--TextDecoder.mlmodelc__analytics__coremldata.bin",
+              "sizeBytes": 243,
+              "sha256": "bfbe102ae5fb9368974a077f780441dd222fdfb0c7778c1df227ef6a73cbaada"
+            },
+            {
+              "role": "weights",
+              "fileName": "TextDecoder.mlmodelc__coremldata.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--TextDecoder.mlmodelc__coremldata.bin",
+              "sizeBytes": 633,
+              "sha256": "292f96416a33f9a80aaa62ead3dd5206aee6c5e6b3ac6cc02c059d38cbf04c6a"
+            },
+            {
+              "role": "other",
+              "fileName": "TextDecoder.mlmodelc__metadata.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--TextDecoder.mlmodelc__metadata.json",
+              "sizeBytes": 4752,
+              "sha256": "01e8288ac875d02cd7155a715727f2732141bc3ea7519bcb43be0f407c7e9c28"
+            },
+            {
+              "role": "other",
+              "fileName": "TextDecoder.mlmodelc__model.mil",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--TextDecoder.mlmodelc__model.mil",
+              "sizeBytes": 141140,
+              "sha256": "04224ea00c5d1b3e6a00c33b7b4dafd43434a68ccf3e3fdb42cb221911b945ae"
+            },
+            {
+              "role": "other",
+              "fileName": "TextDecoder.mlmodelc__model.mlmodel",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--TextDecoder.mlmodelc__model.mlmodel",
+              "sizeBytes": 113134,
+              "sha256": "1afdfc3a8f3e8d6afc46e1ecc5fb216eadccbf82d9c568e7dbd3955143a1cd0e"
+            },
+            {
+              "role": "weights",
+              "fileName": "TextDecoder.mlmodelc__weights__weight.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--TextDecoder.mlmodelc__weights__weight.bin",
+              "sizeBytes": 59216434,
+              "sha256": "d0313e1a4ffa88538c141cc3c73e6eb0e3dc54db9d574b21c7c034de688e4951"
+            },
+            {
+              "role": "other",
+              "fileName": "hf_model__added_tokens.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--hf_model__added_tokens.json",
+              "sizeBytes": 34604,
+              "sha256": "9715fd2243b6f06a5858b5e32950d2853f73dd5bc201aafcf76f5082a2d8acd1"
+            },
+            {
+              "role": "other",
+              "fileName": "hf_model__config.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--hf_model__config.json",
+              "sizeBytes": 1983,
+              "sha256": "ffdccec4f3211f4c63310f2b7098f309fe70f3952cedc5e4d11e43f5b2379b98"
+            },
+            {
+              "role": "other",
+              "fileName": "hf_model__generation_config.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--hf_model__generation_config.json",
+              "sizeBytes": 2746,
+              "sha256": "45738853cc16804f73edfa036a56409cc7403ab99424876fc1abe0a9ccf5c6f2"
+            },
+            {
+              "role": "other",
+              "fileName": "hf_model__merges.txt",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--hf_model__merges.txt",
+              "sizeBytes": 493869,
+              "sha256": "2df2990a395e35e8dfbc7511e08c12d56018d8d04691e0133e5d63b21e154dc6"
+            },
+            {
+              "role": "other",
+              "fileName": "hf_model__normalizer.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--hf_model__normalizer.json",
+              "sizeBytes": 52666,
+              "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd"
+            },
+            {
+              "role": "other",
+              "fileName": "hf_model__special_tokens_map.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--hf_model__special_tokens_map.json",
+              "sizeBytes": 2194,
+              "sha256": "e67ae3a0aaa99abcd9f187138e12db1f65c16a14761c50ef10eef2c174a7a691"
+            },
+            {
+              "role": "other",
+              "fileName": "hf_model__tokenizer.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--hf_model__tokenizer.json",
+              "sizeBytes": 2480466,
+              "sha256": "27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566"
+            },
+            {
+              "role": "other",
+              "fileName": "hf_model__tokenizer_config.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--hf_model__tokenizer_config.json",
+              "sizeBytes": 282683,
+              "sha256": "2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce"
+            },
+            {
+              "role": "other",
+              "fileName": "hf_model__vocab.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/whisper--hf_model__vocab.json",
+              "sizeBytes": 835550,
+              "sha256": "8f680bba319e01a653d2e8a5dbc17a9157179e0576e6ce74ce0c06356c6e24f9"
+            },
+            {
+              "role": "other",
+              "fileName": "README.md",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/README.md",
+              "sizeBytes": 3642,
+              "sha256": "7a99b9cef3074e09e76a90ed469f34e5a4c89c9b8874689297d8c9934c0eb1f7"
+            },
+            {
+              "role": "other",
+              "fileName": "LICENSES.md",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/LICENSES.md",
+              "sizeBytes": 952,
+              "sha256": "9f93a22bb5d8b9c9d56d0212718e3a77d0d14d141ca4b6fe952bda64f80f5137"
+            },
+            {
+              "role": "other",
+              "fileName": "LICENSE-Whisper-MIT.txt",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/LICENSE-Whisper-MIT.txt",
+              "sizeBytes": 1063,
+              "sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d"
+            },
+            {
+              "role": "other",
+              "fileName": "LICENSE-Argmax-MIT.txt",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/LICENSE-Argmax-MIT.txt",
+              "sizeBytes": 1069,
+              "sha256": "b8673adf319f1d6905c5c38cf69513f8857930fb3445566fa9839c6948bb85c4"
+            }
+          ],
+          "support": [
+            {
+              "runtime": "coreMl",
+              "platform": "ios",
+              "status": "verified",
+              "deviceModels": [
+                "iPhone19,2"
+              ],
+              "minDeviceRamBytes": 12000000000,
+              "minRamBytes": 700000000,
+              "maxContext": 448,
+              "knownIssues": [
+                {
+                  "ja": "短い合成音声で動作を確認しています。固有名詞や雑音を含む音声の精度は未確認です。 対応確認済み端末はiPhone 18 Proのみです。",
+                  "en": "Physically checked on iPhone 18 Pro only. Accuracy is not guaranteed. Noise and proper-name accuracy are unverified."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qwen3-vl-2b-coreml",
+      "name": {
+        "ja": "Qwen3-VL 2B / Neural Engine + GPU",
+        "en": "Qwen3-VL 2B / Neural Engine + GPU"
+      },
+      "description": {
+        "ja": "NPU設定では画像の特徴抽出にNeural Engine、文章の生成にGPUを使用します。回答まで約1分かかる場合があります。生成はgreedy固定です。 対応確認済み端末はiPhone 18 Proのみです。",
+        "en": "Physically checked on iPhone 18 Pro only. Accuracy is not guaranteed. Hybrid NE image encoder and GPU language; 1 image, greedy, 2048 context; replies may take over a minute; increased memory is required."
+      },
+      "developer": "Qwen",
+      "origin": "overseas",
+      "version": "coreml-20261106",
+      "parameterCount": 2000000000,
+      "languages": [
+        "ja",
+        "en"
+      ],
+      "license": {
+        "id": "apache-2.0",
+        "name": "Apache License",
+        "version": "2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "commercialUse": "allowed",
+        "redistribution": true,
+        "modification": true,
+        "attributionRequired": true,
+        "requiresUserAcceptance": false,
+        "reviewed": true
+      },
+      "tags": [
+        "heavy"
+      ],
+      "knownIssues": [
+        {
+          "ja": "NPU設定では画像の特徴抽出にNeural Engine、文章の生成にGPUを使用します。回答まで約1分かかる場合があります。生成はgreedy固定です。 対応確認済み端末はiPhone 18 Proのみです。",
+          "en": "Physically checked on iPhone 18 Pro only. Accuracy is not guaranteed. Hybrid NE image encoder and GPU language; 1 image, greedy, 2048 context; replies may take over a minute; increased memory is required."
+        }
+      ],
+      "artifacts": [
+        {
+          "id": "qwen3-vl-2b-coreml-v1",
+          "format": "coreml-qwen3vl-hybrid",
+          "quantization": "coreml-int8-fp16",
+          "capabilities": [
+            "vision",
+            "text",
+            "streaming"
+          ],
+          "estimatedRamBytes": 6000000000,
+          "maxContext": 2048,
+          "accelerators": [
+            "gpu",
+            "npu"
+          ],
+          "requires": [
+            "coreMlLayoutV1",
+            "deviceModelsV1",
+            "minDeviceRamBytes"
+          ],
+          "files": [
+            {
+              "role": "other",
+              "fileName": "hf_model__config.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--hf_model__config.json",
+              "sizeBytes": 1505,
+              "sha256": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b"
+            },
+            {
+              "role": "other",
+              "fileName": "hf_model__merges.txt",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--hf_model__merges.txt",
+              "sizeBytes": 1671839,
+              "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+            },
+            {
+              "role": "other",
+              "fileName": "hf_model__tokenizer.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--hf_model__tokenizer.json",
+              "sizeBytes": 7032403,
+              "sha256": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7"
+            },
+            {
+              "role": "other",
+              "fileName": "hf_model__tokenizer_config.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--hf_model__tokenizer_config.json",
+              "sizeBytes": 10868,
+              "sha256": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399"
+            },
+            {
+              "role": "other",
+              "fileName": "hf_model__vocab.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--hf_model__vocab.json",
+              "sizeBytes": 2776833,
+              "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+            },
+            {
+              "role": "other",
+              "fileName": "qwen3_vl_2b_stateful_chunks__chunk_0.mlpackage__Data__com.apple.CoreML__model.mlmodel",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--qwen3_vl_2b_stateful_chunks__chunk_0.mlpackage__Data__com.apple.CoreML__model.mlmodel",
+              "sizeBytes": 499147,
+              "sha256": "3ec26f9b0f9c40e23057c4c834c02a001b0f34c8d313d105c83316ed696666bb"
+            },
+            {
+              "role": "weights",
+              "fileName": "qwen3_vl_2b_stateful_chunks__chunk_0.mlpackage__Data__com.apple.CoreML__weights__weight.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--qwen3_vl_2b_stateful_chunks__chunk_0.mlpackage__Data__com.apple.CoreML__weights__weight.bin",
+              "sizeBytes": 352411200,
+              "sha256": "6306d86150337467b6cbbc19bc641590c8e5142ff5de090019d7d281628b53d3"
+            },
+            {
+              "role": "other",
+              "fileName": "qwen3_vl_2b_stateful_chunks__chunk_0.mlpackage__Manifest.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--qwen3_vl_2b_stateful_chunks__chunk_0.mlpackage__Manifest.json",
+              "sizeBytes": 617,
+              "sha256": "630b03e306be9e1bd974b3ff834b88d6cc66a84fc399f02d9139c00708305220"
+            },
+            {
+              "role": "other",
+              "fileName": "qwen3_vl_2b_stateful_chunks__chunk_0_vision.mlpackage__Data__com.apple.CoreML__model.mlmodel",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--qwen3_vl_2b_stateful_chunks__chunk_0_vision.mlpackage__Data__com.apple.CoreML__model.mlmodel",
+              "sizeBytes": 504552,
+              "sha256": "922e2541378979ea32e5b8ea38ff38c4aea68b2bae5a664d197986717661bdb2"
+            },
+            {
+              "role": "weights",
+              "fileName": "qwen3_vl_2b_stateful_chunks__chunk_0_vision.mlpackage__Data__com.apple.CoreML__weights__weight.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--qwen3_vl_2b_stateful_chunks__chunk_0_vision.mlpackage__Data__com.apple.CoreML__weights__weight.bin",
+              "sizeBytes": 352411200,
+              "sha256": "6306d86150337467b6cbbc19bc641590c8e5142ff5de090019d7d281628b53d3"
+            },
+            {
+              "role": "other",
+              "fileName": "qwen3_vl_2b_stateful_chunks__chunk_0_vision.mlpackage__Manifest.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--qwen3_vl_2b_stateful_chunks__chunk_0_vision.mlpackage__Manifest.json",
+              "sizeBytes": 617,
+              "sha256": "9e2173e67d226c2fc3f07571a2c6c4cfb2b2c0cd5b9fb62a95d778a1162f9a33"
+            },
+            {
+              "role": "other",
+              "fileName": "qwen3_vl_2b_stateful_chunks__chunk_1.mlpackage__Data__com.apple.CoreML__model.mlmodel",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--qwen3_vl_2b_stateful_chunks__chunk_1.mlpackage__Data__com.apple.CoreML__model.mlmodel",
+              "sizeBytes": 499147,
+              "sha256": "3ec26f9b0f9c40e23057c4c834c02a001b0f34c8d313d105c83316ed696666bb"
+            },
+            {
+              "role": "weights",
+              "fileName": "qwen3_vl_2b_stateful_chunks__chunk_1.mlpackage__Data__com.apple.CoreML__weights__weight.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--qwen3_vl_2b_stateful_chunks__chunk_1.mlpackage__Data__com.apple.CoreML__weights__weight.bin",
+              "sizeBytes": 352411200,
+              "sha256": "b7b4548025367e2a19a934c9f68da52b7d8046668f9d2cb13125fe50b16e3c32"
+            },
+            {
+              "role": "other",
+              "fileName": "qwen3_vl_2b_stateful_chunks__chunk_1.mlpackage__Manifest.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--qwen3_vl_2b_stateful_chunks__chunk_1.mlpackage__Manifest.json",
+              "sizeBytes": 617,
+              "sha256": "e4d45178dd793d9198c239de38987a2645bc689557e29f0d0e417592ca028f9f"
+            },
+            {
+              "role": "other",
+              "fileName": "qwen3_vl_2b_stateful_chunks__chunk_2.mlpackage__Data__com.apple.CoreML__model.mlmodel",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--qwen3_vl_2b_stateful_chunks__chunk_2.mlpackage__Data__com.apple.CoreML__model.mlmodel",
+              "sizeBytes": 499147,
+              "sha256": "3ec26f9b0f9c40e23057c4c834c02a001b0f34c8d313d105c83316ed696666bb"
+            },
+            {
+              "role": "weights",
+              "fileName": "qwen3_vl_2b_stateful_chunks__chunk_2.mlpackage__Data__com.apple.CoreML__weights__weight.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--qwen3_vl_2b_stateful_chunks__chunk_2.mlpackage__Data__com.apple.CoreML__weights__weight.bin",
+              "sizeBytes": 352411200,
+              "sha256": "85ca9cce78e22e7ea76b4a1eeae380254b27efb02e41641e720e5dd6711a7ce4"
+            },
+            {
+              "role": "other",
+              "fileName": "qwen3_vl_2b_stateful_chunks__chunk_2.mlpackage__Manifest.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--qwen3_vl_2b_stateful_chunks__chunk_2.mlpackage__Manifest.json",
+              "sizeBytes": 617,
+              "sha256": "43541d3a60af4c29481071de50bab7226590bce18c0ffc00f2805365101a9b7d"
+            },
+            {
+              "role": "other",
+              "fileName": "qwen3_vl_2b_stateful_chunks__chunk_3.mlpackage__Data__com.apple.CoreML__model.mlmodel",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--qwen3_vl_2b_stateful_chunks__chunk_3.mlpackage__Data__com.apple.CoreML__model.mlmodel",
+              "sizeBytes": 499147,
+              "sha256": "3ec26f9b0f9c40e23057c4c834c02a001b0f34c8d313d105c83316ed696666bb"
+            },
+            {
+              "role": "weights",
+              "fileName": "qwen3_vl_2b_stateful_chunks__chunk_3.mlpackage__Data__com.apple.CoreML__weights__weight.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--qwen3_vl_2b_stateful_chunks__chunk_3.mlpackage__Data__com.apple.CoreML__weights__weight.bin",
+              "sizeBytes": 352411200,
+              "sha256": "8cd819edad0ac2509d7c6448e33caa06417d1fdd5eaa322a66514dadbc09964e"
+            },
+            {
+              "role": "other",
+              "fileName": "qwen3_vl_2b_stateful_chunks__chunk_3.mlpackage__Manifest.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--qwen3_vl_2b_stateful_chunks__chunk_3.mlpackage__Manifest.json",
+              "sizeBytes": 617,
+              "sha256": "c77b30e743440b5ab5ad57c20434c1897f0a39477249e88eb6363d24387185e7"
+            },
+            {
+              "role": "other",
+              "fileName": "qwen3_vl_2b_stateful_chunks__chunk_head.mlpackage__Data__com.apple.CoreML__model.mlmodel",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--qwen3_vl_2b_stateful_chunks__chunk_head.mlpackage__Data__com.apple.CoreML__model.mlmodel",
+              "sizeBytes": 5494,
+              "sha256": "e3e34840fcebbbfc6c73bee47e627e5919772f0b3b802c67b4b20e2c0dc965a8"
+            },
+            {
+              "role": "weights",
+              "fileName": "qwen3_vl_2b_stateful_chunks__chunk_head.mlpackage__Data__com.apple.CoreML__weights__weight.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--qwen3_vl_2b_stateful_chunks__chunk_head.mlpackage__Data__com.apple.CoreML__weights__weight.bin",
+              "sizeBytes": 311169792,
+              "sha256": "1147f6c97ee605de100fb71148715c2bd459b809f9fadadf617d0e9e44924686"
+            },
+            {
+              "role": "other",
+              "fileName": "qwen3_vl_2b_stateful_chunks__chunk_head.mlpackage__Manifest.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--qwen3_vl_2b_stateful_chunks__chunk_head.mlpackage__Manifest.json",
+              "sizeBytes": 617,
+              "sha256": "5e6c5ea702e84da1ed483d02c0df682f2638416d00c6318a5d29ae675ec2f917"
+            },
+            {
+              "role": "weights",
+              "fileName": "qwen3_vl_2b_stateful_chunks__embed_weight.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--qwen3_vl_2b_stateful_chunks__embed_weight.bin",
+              "sizeBytes": 622329856,
+              "sha256": "80a4c412dd8905216d165d7f23e88fb4f0bc14e8137198bcea8da67222643d6c"
+            },
+            {
+              "role": "other",
+              "fileName": "qwen3_vl_2b_vision__vision.mlpackage__Data__com.apple.CoreML__model.mlmodel",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--qwen3_vl_2b_vision__vision.mlpackage__Data__com.apple.CoreML__model.mlmodel",
+              "sizeBytes": 395493,
+              "sha256": "5395ec7c29ced806eb36f407c178883c996aeaa921c58d099876490da1b872d3"
+            },
+            {
+              "role": "weights",
+              "fileName": "qwen3_vl_2b_vision__vision.mlpackage__Data__com.apple.CoreML__weights__weight.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--qwen3_vl_2b_vision__vision.mlpackage__Data__com.apple.CoreML__weights__weight.bin",
+              "sizeBytes": 405955200,
+              "sha256": "cb10ec602e6bc9870b5b671f23c880676d010b0f6fe1402516f930d7dc944fd1"
+            },
+            {
+              "role": "other",
+              "fileName": "qwen3_vl_2b_vision__vision.mlpackage__Manifest.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/qwen3vl--qwen3_vl_2b_vision__vision.mlpackage__Manifest.json",
+              "sizeBytes": 617,
+              "sha256": "a6a41b3c0842bf03a66597346c3a1fcc872694eaa3f48c62ee0cdced0e74b754"
+            },
+            {
+              "role": "other",
+              "fileName": "README.md",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/README.md",
+              "sizeBytes": 3642,
+              "sha256": "7a99b9cef3074e09e76a90ed469f34e5a4c89c9b8874689297d8c9934c0eb1f7"
+            },
+            {
+              "role": "other",
+              "fileName": "LICENSES.md",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/LICENSES.md",
+              "sizeBytes": 952,
+              "sha256": "9f93a22bb5d8b9c9d56d0212718e3a77d0d14d141ca4b6fe952bda64f80f5137"
+            },
+            {
+              "role": "other",
+              "fileName": "LICENSE-Qwen-Apache-2.0.txt",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/LICENSE-Qwen-Apache-2.0.txt",
+              "sizeBytes": 11358,
+              "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+            }
+          ],
+          "support": [
+            {
+              "runtime": "coreMl",
+              "platform": "ios",
+              "status": "verified",
+              "deviceModels": [
+                "iPhone19,2"
+              ],
+              "minDeviceRamBytes": 12000000000,
+              "minRamBytes": 6000000000,
+              "maxContext": 2048,
+              "knownIssues": [
+                {
+                  "ja": "NPU設定では画像の特徴抽出にNeural Engine、文章の生成にGPUを使用します。回答まで約1分かかる場合があります。生成はgreedy固定です。 対応確認済み端末はiPhone 18 Proのみです。",
+                  "en": "Physically checked on iPhone 18 Pro only. Accuracy is not guaranteed. Hybrid NE image encoder and GPU language; 1 image, greedy, 2048 context; replies may take over a minute; increased memory is required."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sd-turbo-coreml",
+      "name": {
+        "ja": "SD-Turbo / Neural Engine + GPU",
+        "en": "SD-Turbo / Neural Engine + GPU"
+      },
+      "description": {
+        "ja": "NPU設定では指示文の解析にNeural Engine、画像の生成にGPUを使用します。256×256のみです。画像の崩れや指示との違いがあり、専用の画像内容検査モデルは含みません。 対応確認済み端末はiPhone 18 Proのみです。",
+        "en": "Physically checked on iPhone 18 Pro only. Accuracy is not guaranteed. Hybrid NE text encoder and GPU rendering; 256 square only; images can differ from the prompt; no dedicated image-content classifier included."
+      },
+      "developer": "Stability AI",
+      "origin": "overseas",
+      "version": "coreml-20261106",
+      "parameterCount": 1300000000,
+      "languages": [
+        "ja",
+        "en"
+      ],
+      "license": {
+        "id": "stabilityai-community",
+        "name": "Stability AI Community License Agreement",
+        "version": "1.0",
+        "url": "https://huggingface.co/stabilityai/sd-turbo/blob/main/LICENSE.md",
+        "commercialUse": "restricted",
+        "redistribution": true,
+        "modification": true,
+        "attributionRequired": true,
+        "requiresUserAcceptance": true,
+        "notice": "年間収益100万ドル未満の組織は商用利用できます（Stability AI への登録が必要）。100万ドル以上の場合は別途エンタープライズ契約が必要です。配布時は「Powered by Stability AI」の表示が要ります。このモデルを使って基盤生成AIモデルを作る・改良することは禁止されています。",
+        "localizedNotice": {
+          "ja": "年間収益100万ドル未満の組織は商用利用できます（Stability AI への登録が必要）。100万ドル以上の場合は別途エンタープライズ契約が必要です。配布時は「Powered by Stability AI」の表示が要ります。このモデルを使って基盤生成AIモデルを作る・改良することは禁止されています。",
+          "en": "Organizations with annual revenue under US$1 million may use it commercially (registration with Stability AI required). At US$1 million or more, a separate enterprise agreement is needed. Distribution requires displaying \"Powered by Stability AI\". Using this model to create or improve foundational generative AI models is prohibited."
+        },
+        "reviewed": true
+      },
+      "tags": [
+        "heavy"
+      ],
+      "knownIssues": [
+        {
+          "ja": "NPU設定では指示文の解析にNeural Engine、画像の生成にGPUを使用します。256×256のみです。画像の崩れや指示との違いがあり、専用の画像内容検査モデルは含みません。 対応確認済み端末はiPhone 18 Proのみです。",
+          "en": "Physically checked on iPhone 18 Pro only. Accuracy is not guaranteed. Hybrid NE text encoder and GPU rendering; 256 square only; images can differ from the prompt; no dedicated image-content classifier included."
+        }
+      ],
+      "artifacts": [
+        {
+          "id": "sd-turbo-coreml-v1",
+          "format": "coreml-sd-turbo-hybrid",
+          "quantization": "coreml-fp16",
+          "capabilities": [
+            "imageGeneration"
+          ],
+          "estimatedRamBytes": 4500000000,
+          "maxContext": 77,
+          "accelerators": [
+            "gpu",
+            "npu"
+          ],
+          "requires": [
+            "coreMlLayoutV1",
+            "deviceModelsV1",
+            "minDeviceRamBytes"
+          ],
+          "files": [
+            {
+              "role": "weights",
+              "fileName": "TextEncoder.mlmodelc__analytics__coremldata.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/sd-turbo--TextEncoder.mlmodelc__analytics__coremldata.bin",
+              "sizeBytes": 243,
+              "sha256": "9e9f75de19f1678eeba82a2a21bf77c0c280dd5bb1dd443d1b9c9ace4125cb7d"
+            },
+            {
+              "role": "weights",
+              "fileName": "TextEncoder.mlmodelc__coremldata.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/sd-turbo--TextEncoder.mlmodelc__coremldata.bin",
+              "sizeBytes": 936,
+              "sha256": "fde01feeff36de848765217cb51b1d31e3c7081d6845d4af0ee4c0653cc06b2d"
+            },
+            {
+              "role": "other",
+              "fileName": "TextEncoder.mlmodelc__metadata.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/sd-turbo--TextEncoder.mlmodelc__metadata.json",
+              "sizeBytes": 2905,
+              "sha256": "ee4b0c35dcd04b640815dddc52fd1e869b524d319b06375537a911a703786baa"
+            },
+            {
+              "role": "other",
+              "fileName": "TextEncoder.mlmodelc__model.mil",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/sd-turbo--TextEncoder.mlmodelc__model.mil",
+              "sizeBytes": 312699,
+              "sha256": "e053bfdd13b08038b8bd8539c26fd7712b3079fd4f59cb84482334d78b2e7e96"
+            },
+            {
+              "role": "weights",
+              "fileName": "TextEncoder.mlmodelc__weights__weight.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/sd-turbo--TextEncoder.mlmodelc__weights__weight.bin",
+              "sizeBytes": 680811520,
+              "sha256": "959e78328003212ea6b341cfdc7db421ce7f2ced1d904ab7667ab42194a64575"
+            },
+            {
+              "role": "weights",
+              "fileName": "UnetChunk1.mlmodelc__analytics__coremldata.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/sd-turbo--UnetChunk1.mlmodelc__analytics__coremldata.bin",
+              "sizeBytes": 243,
+              "sha256": "b13638bc5ccbcfadc614d68bf766ca7f6ab2a70ab984644f9a2ca3c1254d932c"
+            },
+            {
+              "role": "weights",
+              "fileName": "UnetChunk1.mlmodelc__coremldata.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/sd-turbo--UnetChunk1.mlmodelc__coremldata.bin",
+              "sizeBytes": 684,
+              "sha256": "b287266040f8c30532e4cbc3bdfdbb3e0dd7f5e31898dc6d34cf444000e2dbee"
+            },
+            {
+              "role": "other",
+              "fileName": "UnetChunk1.mlmodelc__metadata.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/sd-turbo--UnetChunk1.mlmodelc__metadata.json",
+              "sizeBytes": 6500,
+              "sha256": "422d5621a1aad3b13580b843f26221e1964e556a3df39186fe3d44129d53c2b8"
+            },
+            {
+              "role": "other",
+              "fileName": "UnetChunk1.mlmodelc__model.mil",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/sd-turbo--UnetChunk1.mlmodelc__model.mil",
+              "sizeBytes": 981549,
+              "sha256": "650826b3d3df64ccccc7ecce86dda5b8de3d14bb8a41cad51cd00bdd71d224e9"
+            },
+            {
+              "role": "weights",
+              "fileName": "UnetChunk1.mlmodelc__weights__weight.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/sd-turbo--UnetChunk1.mlmodelc__weights__weight.bin",
+              "sizeBytes": 893467840,
+              "sha256": "6df97fbdaff92e21c74255dd009c065208299b9e9f2fc52ee31d6472d8b9e473"
+            },
+            {
+              "role": "weights",
+              "fileName": "UnetChunk2.mlmodelc__analytics__coremldata.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/sd-turbo--UnetChunk2.mlmodelc__analytics__coremldata.bin",
+              "sizeBytes": 243,
+              "sha256": "0f50a161ab8a3b0f35d3bf51f03cc0e364b7dc371a5c05f1ac1be8559c82ebb2"
+            },
+            {
+              "role": "weights",
+              "fileName": "UnetChunk2.mlmodelc__coremldata.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/sd-turbo--UnetChunk2.mlmodelc__coremldata.bin",
+              "sizeBytes": 665,
+              "sha256": "df02b965f391cbfd78b9007a12a86a50a3fee57db0fb47104bdec461c7319a5b"
+            },
+            {
+              "role": "other",
+              "fileName": "UnetChunk2.mlmodelc__metadata.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/sd-turbo--UnetChunk2.mlmodelc__metadata.json",
+              "sizeBytes": 6188,
+              "sha256": "4cd05792a64c25bdbd94b7072ffcc6518d76c4b718f9c2c6cf3e39890beb6421"
+            },
+            {
+              "role": "other",
+              "fileName": "UnetChunk2.mlmodelc__model.mil",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/sd-turbo--UnetChunk2.mlmodelc__model.mil",
+              "sizeBytes": 1135461,
+              "sha256": "73a49161791c7eab2c54066b74515f98cffda5c89650f13c2e80b14d3dd0c1ac"
+            },
+            {
+              "role": "weights",
+              "fileName": "UnetChunk2.mlmodelc__weights__weight.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/sd-turbo--UnetChunk2.mlmodelc__weights__weight.bin",
+              "sizeBytes": 838449152,
+              "sha256": "f32057d62eb1eb176575f9fb9aa5c55ced635a7bec896087530b6c12b302bc9d"
+            },
+            {
+              "role": "weights",
+              "fileName": "VAEDecoder.mlmodelc__analytics__coremldata.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/sd-turbo--VAEDecoder.mlmodelc__analytics__coremldata.bin",
+              "sizeBytes": 243,
+              "sha256": "20daacd8fbd4116fc993b892d0046b4726df4da0d941d703b67b0e351b8092d6"
+            },
+            {
+              "role": "weights",
+              "fileName": "VAEDecoder.mlmodelc__coremldata.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/sd-turbo--VAEDecoder.mlmodelc__coremldata.bin",
+              "sizeBytes": 863,
+              "sha256": "f1a1f92d5ef05b638c3e1a20436515b3f6a79eb1f47c062d5fb5d9027df654d0"
+            },
+            {
+              "role": "other",
+              "fileName": "VAEDecoder.mlmodelc__metadata.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/sd-turbo--VAEDecoder.mlmodelc__metadata.json",
+              "sizeBytes": 2669,
+              "sha256": "a2852acd74580f3839cadc8a0ce3c4977eed36978c393e223a19740e8f6edb87"
+            },
+            {
+              "role": "other",
+              "fileName": "VAEDecoder.mlmodelc__model.mil",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/sd-turbo--VAEDecoder.mlmodelc__model.mil",
+              "sizeBytes": 194772,
+              "sha256": "39666f2854e20c4ca31553215f2a1d6f6a1e1449dcec9f8ade9ed77cc77e1044"
+            },
+            {
+              "role": "weights",
+              "fileName": "VAEDecoder.mlmodelc__weights__weight.bin",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/sd-turbo--VAEDecoder.mlmodelc__weights__weight.bin",
+              "sizeBytes": 98993280,
+              "sha256": "7c82c58d79c8f612c14437df9b7d354c68c66061242f2e9d9cbfedd1e2b2264e"
+            },
+            {
+              "role": "other",
+              "fileName": "merges.txt",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/sd-turbo--merges.txt",
+              "sizeBytes": 524657,
+              "sha256": "f526393189112391ce6f9795d4695f704121ce452c3aad1f5335cc41337eba85"
+            },
+            {
+              "role": "other",
+              "fileName": "vocab.json",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/sd-turbo--vocab.json",
+              "sizeBytes": 862328,
+              "sha256": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363"
+            },
+            {
+              "role": "other",
+              "fileName": "README.md",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/README.md",
+              "sizeBytes": 3642,
+              "sha256": "7a99b9cef3074e09e76a90ed469f34e5a4c89c9b8874689297d8c9934c0eb1f7"
+            },
+            {
+              "role": "other",
+              "fileName": "LICENSES.md",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/LICENSES.md",
+              "sizeBytes": 952,
+              "sha256": "9f93a22bb5d8b9c9d56d0212718e3a77d0d14d141ca4b6fe952bda64f80f5137"
+            },
+            {
+              "role": "other",
+              "fileName": "LICENSE-SD-Turbo.md",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/LICENSE-SD-Turbo.md",
+              "sizeBytes": 11852,
+              "sha256": "d6f6b1a4dce5c852bd6d7d9482d002baf0ccdb71e662250b73be9eec8764ee8d"
+            },
+            {
+              "role": "other",
+              "fileName": "LICENSE-CLIP-MIT.txt",
+              "url": "https://huggingface.co/Norixp/chiko-coreml-ios/resolve/4711e1f521ee10597710448e23fabd00657e6a5b/LICENSE-CLIP-MIT.txt",
+              "sizeBytes": 1064,
+              "sha256": "987e63b32f6c89ff5160e429458a872ff048e6860b590a3912e938f9da8f14db"
+            }
+          ],
+          "support": [
+            {
+              "runtime": "coreMl",
+              "platform": "ios",
+              "status": "verified",
+              "deviceModels": [
+                "iPhone19,2"
+              ],
+              "minDeviceRamBytes": 12000000000,
+              "minRamBytes": 4500000000,
+              "maxContext": 77,
+              "knownIssues": [
+                {
+                  "ja": "NPU設定では指示文の解析にNeural Engine、画像の生成にGPUを使用します。256×256のみです。画像の崩れや指示との違いがあり、専用の画像内容検査モデルは含みません。 対応確認済み端末はiPhone 18 Proのみです。",
+                  "en": "Physically checked on iPhone 18 Pro only. Accuracy is not guaranteed. Hybrid NE text encoder and GPU rendering; 256 square only; images can differ from the prompt; no dedicated image-content classifier included."
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
-  "updatedAt": "2026-11-26T11:03:16Z"
+  "updatedAt": "2026-09-24T12:00:00Z"
 }

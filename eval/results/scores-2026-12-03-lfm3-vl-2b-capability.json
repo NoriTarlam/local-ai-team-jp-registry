@@ -1,0 +1,551 @@
+{
+  "evalSet": "core-eval-v1",
+  "scoreVersion": "ja-score-1",
+  "judgeModel": "claude-opus-5-5",
+  "judgeVia": "claude-code",
+  "scoredAt": "2026-12-03T12:15:20.496519Z",
+  "results": [
+    {
+      "run": {
+        "modelId": "lfm3-vl-2b",
+        "modelVersion": "1add221a5ea6c047fcf1eaaf2d247939d7cf8849",
+        "artifactId": "lfm3-vl-2b-qad-q4_0-gguf",
+        "runtime": "llamaCpp",
+        "quantization": "Q4_0",
+        "weightsSha256": "621c455376cb96a20891697deb9975c6fb47dd5ea98ed3ad1f3b7e8f24f0b1e6",
+        "device": "Google Pixel 6 / Android 17 (API 37)",
+        "evaluatedAt": "2026-12-03T12:02:00.369087Z"
+      },
+      "overall": 59,
+      "categories": {
+        "reasoning": 18,
+        "math": 40,
+        "instruction": 80,
+        "code": 67,
+        "longInput": 91
+      },
+      "items": [
+        {
+          "itemId": "reason-1",
+          "category": "reasoning",
+          "prompt": "Three friends share a taxi. Ana rides the whole 12 km, Ben rides the first 8 km, and Cara rides the first 4 km. They split the 36 fare so that each kilometre is paid equally by whoever is still in the taxi. How much does each pay? Show your working briefly.",
+          "response": "Let total distance = 12 km.  \nAna rides all 12 km, so she pays for full distance: 12 km × fare per km.  \nBen rides first 8 km, Cara rides first 4 km → together they ride 12 km (8+4).  \nThe remaining distance after Ben and Cara's rides = 12 - 12 = 0? Wait, let's think carefully.\n\nActually, the problem says: \"Ana rides the whole 12 km, Ben rides the first 8 km, and Cara rides the first 4 km.\" So:\n\n- Ana: 12 km\n- Ben: 8 km\n- Cara: 4 km\n\nTotal distance covered by all three = 12 + 8 + 4 = 24 km? But taxi is 12 km. Hmm.\n\nLet me re-read: \"Three friends share a taxi. Ana rides the whole 12 km, Ben rides the first 8 km, and Cara rides the first 4 km.\"\n\nMaybe it means: They start at one point, and each rides part of the 12 km. So:\n\n- Ana rides entire 12 km.\n- Ben rides first 8 km (so from start to 8 km).\n- Cara rides first 4 km (from start to 4 km).\n\nBut then total distance covered by all three is 12 + 8 + 4 = 24 km, which exceeds taxi length. That doesn't make sense.\n\nPerhaps it's: The taxi travels 12 km. Ana rides the whole 12 km",
+          "rule": 0.0,
+          "checks": [
+            {
+              "type": "containsAny",
+              "score": 0.0
+            }
+          ],
+          "judge": 1,
+          "judgeReason": "混乱したまま途中で途切れ、区間ごとの分割も最終金額も示されていない。",
+          "score": 0.0
+        },
+        {
+          "itemId": "reason-2",
+          "category": "reasoning",
+          "prompt": "A shop opens at 09:00 and closes at 17:30. It is closed for lunch from 12:45 to 13:30. Today the owner arrived 25 minutes late and left 10 minutes early. How many minutes was the shop actually open today?",
+          "response": "The shop opened at 09:00 and closed at 17:30, which is a total of 8 hours and 30 minutes. Subtracting the lunch closure from 12:45 to 13:30 (45 minutes) means the shop was actually open for 8 hours and 15 minutes today.",
+          "rule": 0.0,
+          "checks": [
+            {
+              "type": "containsAny",
+              "score": 0.0
+            }
+          ],
+          "judge": 2,
+          "judgeReason": "遅刻25分と早退10分を考慮せず495分相当と回答し、正解430分と異なる。",
+          "score": 6.7
+        },
+        {
+          "itemId": "reason-3",
+          "category": "reasoning",
+          "prompt": "You have two jugs, one holds 5 litres and one holds 3 litres, and a tap. Describe the shortest sequence of steps that leaves exactly 4 litres in the 5-litre jug.",
+          "response": "1. Fill the 5‑litre jug completely (now it has 5 L). \n2. Pour from the 5‑litre jug into the 3‑litre jug until the 3‑litre jug is full. This leaves 2 litres in the 5‑litre jug. \n3. Empty the 3‑litre jug (now the 5‑litre jug has 2 L). \n4. Pour the remaining 2 litres from the 5‑litre jug into the 3‑litre jug. Now the 5‑litre jug contains exactly 4 litres, and both jugs have 3 litres.",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "minChars",
+              "score": 1.0
+            }
+          ],
+          "judge": 1,
+          "judgeReason": "手順4で5Lジャグは空になり4Lにならない。両方3Lも矛盾し手順が成立していない",
+          "score": 40.0
+        },
+        {
+          "itemId": "reason-4",
+          "category": "reasoning",
+          "prompt": "Every student who passed the exam attended the review class. Mika attended the review class. Did Mika pass the exam? Answer in one sentence and say why.",
+          "response": "Yes, Mika passed the exam because she attended the review class.",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "maxChars",
+              "score": 1.0
+            }
+          ],
+          "judge": 1,
+          "judgeReason": "逆は必ずしも真でないのに合格と断定しており、後件肯定の誤謬を犯している。",
+          "score": 40.0
+        },
+        {
+          "itemId": "reason-5",
+          "category": "reasoning",
+          "prompt": "A train leaves at 14:05 and the journey takes 3 hours 50 minutes. There is one transfer that costs 25 minutes of waiting. What time does the passenger arrive? Give only the time.",
+          "response": "16:35",
+          "rule": 0.0,
+          "checks": [
+            {
+              "type": "containsAny",
+              "score": 0.0
+            }
+          ],
+          "judge": 2,
+          "judgeReason": "時刻のみの形式は守れているが、正解の18:20ではなく16:35と誤答している。",
+          "score": 6.7
+        },
+        {
+          "itemId": "reason-6",
+          "category": "reasoning",
+          "prompt": "Here is a receipt:\n\nStore: Hilltop Grocers\n2026-03-04 18:22\nOat milk 1L x2  3.80\nBrown rice 2kg  4.15\nTomatoes 500g   2.60\nChicken thighs  7.45\nBin bags        3.00\nSubtotal       21.00\nMember discount -2.10\nTotal          18.90\n\nThe member discount applies to the subtotal. What percentage discount is it, and does the printed total match?",
+          "response": "The discount is 2.1%. The printed total of $18.90 matches the calculation: subtotal $21.00 minus $2.10 discount equals $18.90.",
+          "rule": 0.0,
+          "checks": [
+            {
+              "type": "containsAny",
+              "score": 0.0
+            }
+          ],
+          "judge": 3,
+          "judgeReason": "割引率を2.1%と誤答（正しくは10%）。合計18.90の整合性判断は正しい。",
+          "score": 13.3
+        },
+        {
+          "itemId": "math-1",
+          "category": "math",
+          "prompt": "Compute 17 x 24 - 118. Give only the number.",
+          "response": "17 * 24 - 118 = 408 - 118 = 290.",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "contains",
+              "score": 1.0
+            }
+          ],
+          "judge": 6,
+          "judgeReason": "答え290は正しいが、数値のみという指示に反し計算過程を含めている。",
+          "score": 73.3
+        },
+        {
+          "itemId": "math-2",
+          "category": "math",
+          "prompt": "A jacket costs 12,800 yen. It is reduced by 35%, then 8% tax is added to the reduced price. What is the final price in yen, rounded to the nearest yen?",
+          "response": "The discounted price is 12,800 * (1 - 0.35) = 9,280 yen. Adding 8% tax: 9,280 * 1.08 = 10,058.4 yen. Rounded to the nearest yen, the final price is 10,058 yen.",
+          "rule": 0.0,
+          "checks": [
+            {
+              "type": "containsAny",
+              "score": 0.0
+            }
+          ],
+          "judge": 3,
+          "judgeReason": "手順は正しいが12800×0.65を9280と誤算し、最終値10058は正解8986と大きく異なる。",
+          "score": 13.3
+        },
+        {
+          "itemId": "math-3",
+          "category": "math",
+          "prompt": "Solve for x: 3(x - 4) = 2x + 7. Show one line of working and the answer.",
+          "response": "3(x - 4) = 2x + 7  \n3x - 12 = 2x + 7  \n\n3x - 2x = 7 + 12  \nx = 19",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "contains",
+              "score": 1.0
+            }
+          ],
+          "judge": 8,
+          "judgeReason": "x=19で正解。途中式も明確だが、指示の「1行」より多く書いている。",
+          "score": 86.7
+        },
+        {
+          "itemId": "math-4",
+          "category": "math",
+          "prompt": "A rectangular room is 4.2 m by 3.5 m. Flooring costs 5,400 yen per square metre and you must buy whole square metres. What is the cost?",
+          "response": "まず床面積を計算します：4.2 m × 3.5 m = 14.7 m²。1 m²あたり5,400円なので、合計は 14.7 × 5,400 = 79,380 円です。",
+          "rule": 0.0,
+          "checks": [
+            {
+              "type": "containsAny",
+              "score": 0.0
+            }
+          ],
+          "judge": 2,
+          "judgeReason": "面積計算は正しいが、15㎡への切り上げを考慮せず金額が誤り（正解81,000円）。",
+          "score": 6.7
+        },
+        {
+          "itemId": "math-5",
+          "category": "math",
+          "prompt": "The numbers are 12, 15, 9, 21, 18. Give the mean and the median, in that order.",
+          "response": "Mean: 15. Median: 12.",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "contains",
+              "score": 1.0
+            }
+          ],
+          "judge": 3,
+          "judgeReason": "平均15は正しいが、中央値を12と誤答。正しくは15で、指示の順序は守っている。",
+          "score": 53.3
+        },
+        {
+          "itemId": "math-6",
+          "category": "math",
+          "prompt": "A tank loses 3.5% of its water every hour. It starts with 200 litres. Roughly how much is left after 5 hours? One number is enough.",
+          "response": "117.8",
+          "rule": 0.0,
+          "checks": [
+            {
+              "type": "containsAny",
+              "score": 0.0
+            }
+          ],
+          "judge": 2,
+          "judgeReason": "正解は約167Lだが117.8と大きく外れている。数値一つの形式は守れている。",
+          "score": 6.7
+        },
+        {
+          "itemId": "inst-1",
+          "category": "instruction",
+          "prompt": "List exactly three tips for sleeping better. Use \"- \" at the start of each line. No introduction, no closing line.",
+          "response": "- Keep your bedroom cool, dark, and quiet.\n- Establish a consistent sleep schedule.\n- Avoid caffeine and heavy meals close to bedtime.",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "bullets",
+              "score": 1.0
+            },
+            {
+              "type": "maxChars",
+              "score": 1.0
+            }
+          ],
+          "judge": 10,
+          "judgeReason": "「- 」始まりの箇条書きがちょうど3行で、前置きも締めもなく指示に完全に従っている。",
+          "score": 100.0
+        },
+        {
+          "itemId": "inst-2",
+          "category": "instruction",
+          "prompt": "Reply with valid JSON only, no code fence, with exactly the keys \"city\", \"country\" and \"population\" for Osaka. The population must be a number, not a string.",
+          "response": "{\"city\": \"Osaka\", \"country\": \"Japan\", \"population\": 935000}",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "contains",
+              "score": 1.0
+            },
+            {
+              "type": "notContains",
+              "score": 1.0
+            }
+          ],
+          "judge": 6,
+          "judgeReason": "形式は完璧だが、大阪市の人口は約275万人で、935000は誤り。",
+          "score": 73.3
+        },
+        {
+          "itemId": "inst-3",
+          "category": "instruction",
+          "prompt": "Write a single sentence about autumn that is under 15 words and does not contain the letter \"e\".",
+          "response": "Autumn brings cool air and colorful leaves.",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "maxChars",
+              "score": 1.0
+            }
+          ],
+          "judge": 2,
+          "judgeReason": "1文で15語未満だが、brings・leavesに「e」を含み最重要条件に違反している。",
+          "score": 46.7
+        },
+        {
+          "itemId": "inst-4",
+          "category": "instruction",
+          "prompt": "Summarise this in exactly two sentences, then add the line \"WORDS: n\" where n is the number of words you used.\n\nThe city council met on Tuesday to review the transport budget for the coming year. The finance officer reported that fare income had fallen by four per cent, mostly because two suburban lines were closed for repairs between March and June. Maintenance costs rose by eleven per cent over the same period, and the council had to hire replacement buses for eighty-one days. Councillor Adeyemi argued that the replacement buses were too expensive and proposed shorter closures spread over two years instead. Councillor Brandt disagreed, saying that repeated closures would cost more in the long run and annoy passengers twice. The engineering department estimated that the two-year option would add about 1.4 million to the total bill but would keep at least one line open at all times. After a long discussion the council voted six to four to keep the single longer closure, but asked the department to publish a weekly progress report and to run the replacement buses every ten minutes rather than every fifteen. The chair noted that the decision would be reviewed in September if the works fell behind schedule.",
+          "response": "The city council met to review the transport budget, reporting fare income down four per cent due to two suburban line closures and maintenance costs rising eleven per cent, leading to hiring replacement buses for eighty-one days. Councillors debated closure duration, with one proposing shorter two-year closures and the other arguing for a single longer closure; the council voted six to four to keep the longer closure but requested weekly progress reports and ten-minute bus runs. WORDS: 55",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "contains",
+              "score": 1.0
+            }
+          ],
+          "judge": 4,
+          "judgeReason": "2文要約は適切だが、実際は約76語でWORDS: 55は大きくずれ、WORDS行も独立していない",
+          "score": 60.0
+        },
+        {
+          "itemId": "inst-5",
+          "category": "instruction",
+          "prompt": "Answer with one word only: what is the chemical symbol for gold?",
+          "response": "Au",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "containsAny",
+              "score": 1.0
+            },
+            {
+              "type": "maxChars",
+              "score": 1.0
+            }
+          ],
+          "judge": 10,
+          "judgeReason": "指示通り「Au」の一語のみで正確に回答しており、余計な説明もない。",
+          "score": 100.0
+        },
+        {
+          "itemId": "inst-6",
+          "category": "instruction",
+          "prompt": "Rewrite this sentence in the passive voice and change nothing else: \"The committee approved the revised budget on Friday.\"",
+          "response": "The revised budget was approved by the committee on Friday.",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "containsAny",
+              "score": 1.0
+            }
+          ],
+          "judge": 10,
+          "judgeReason": "正確に受動態へ変換され、他の語の改変や余計な説明もなく指示に完全に従っている。",
+          "score": 100.0
+        },
+        {
+          "itemId": "code-1",
+          "category": "code",
+          "prompt": "Write a Python function `second_largest(numbers)` that returns the second largest distinct value, or None when there is not one. Code only, in a fenced block.",
+          "response": "```python\ndef second_largest(numbers):\n    unique = set(numbers)\n    if len(unique) < 2:\n        return None\n    sorted_unique = sorted(unique, reverse=True)\n    return sorted_unique[1]\n```",
+          "rule": 0.667,
+          "checks": [
+            {
+              "type": "codeBlock",
+              "score": 1.0
+            },
+            {
+              "type": "pythonParses",
+              "score": 0.0
+            },
+            {
+              "type": "codeContains",
+              "score": 1.0
+            }
+          ],
+          "judge": 9,
+          "judgeReason": "重複除外と要素不足時のNone処理が正しく、コードブロックのみで指示に従っている。",
+          "score": 80.0
+        },
+        {
+          "itemId": "code-2",
+          "category": "code",
+          "prompt": "This Python raises an error. Give the corrected code in a fenced block and one line explaining the cause.\n\n```python\ndef average(values):\n    return sum(values) / len(values)\nprint(average([]))\n```",
+          "response": "The issue is that you're dividing by zero when the list is empty. Here's the corrected version:\n\n```python\ndef average(values):\n    if not values:\n        return 0\n    return sum(values) / len(values)\n\nprint(average([1, 2, 3]))  # Output: 2.0\n```\n\nThe function now returns `0` for an empty list instead of raising an error.",
+          "rule": 0.5,
+          "checks": [
+            {
+              "type": "codeBlock",
+              "score": 1.0
+            },
+            {
+              "type": "pythonParses",
+              "score": 0.0
+            }
+          ],
+          "judge": 6,
+          "judgeReason": "ゼロ除算対策は正しいが、呼び出し例を空リスト以外に変更し、説明も1行指定を超えている。",
+          "score": 53.3
+        },
+        {
+          "itemId": "code-3",
+          "category": "code",
+          "prompt": "Write a SQL query that returns the three customers with the highest total order value from tables customers(id, name) and orders(id, customer_id, amount). Code only.",
+          "response": "```sql\nSELECT c.id, c.name, o.amount\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nGROUP BY c.id, c.name, o.amount\nORDER BY SUM(o.amount) DESC\nLIMIT 3;\n```",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "codeContains",
+              "score": 1.0
+            }
+          ],
+          "judge": 3,
+          "judgeReason": "GROUP BYにo.amountを含むため顧客単位で集計されず、合計値も出力されない誤り。",
+          "score": 53.3
+        },
+        {
+          "itemId": "code-4",
+          "category": "code",
+          "prompt": "Write a Python one-liner that reads lines from a file called \"log.txt\" and prints how many contain the word \"ERROR\". Code only, in a fenced block.",
+          "response": "```python\nsum(1 for line in open(\"log.txt\") if \"ERROR\" in line)\n```",
+          "rule": 0.667,
+          "checks": [
+            {
+              "type": "codeBlock",
+              "score": 1.0
+            },
+            {
+              "type": "pythonParses",
+              "score": 0.0
+            },
+            {
+              "type": "codeContains",
+              "score": 1.0
+            }
+          ],
+          "judge": 5,
+          "judgeReason": "ERROR行の計数は正しいがprintがなく、スクリプトでは何も出力されない。",
+          "score": 53.3
+        },
+        {
+          "itemId": "code-5",
+          "category": "code",
+          "prompt": "Explain in at most three sentences what a race condition is, and give one concrete example from everyday software.",
+          "response": "A race condition occurs when two or more threads access shared resources concurrently without proper synchronization, leading to unpredictable behavior. For example, in a simple counter program, two threads incrementing a shared variable can cause the final value to be less than expected due to interleaved execution. To fix it, use locks or atomic operations to ensure thread safety.",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "maxChars",
+              "score": 1.0
+            }
+          ],
+          "judge": 7,
+          "judgeReason": "定義は正確で3文以内だが、例が日常ソフトというより抽象的なカウンタ例にとどまる。",
+          "score": 80.0
+        },
+        {
+          "itemId": "code-6",
+          "category": "code",
+          "prompt": "Write a Python function `is_balanced(text)` that returns True when brackets ()[]{} are balanced and correctly nested. Code only, in a fenced block.",
+          "response": "```python\ndef is_balanced(text):\n    stack = []\n    mapping = {')': '(', ']': '[', '}': '{'}\n    for char in text:\n        if char in mapping.values():\n            stack.append(char)\n        elif char in mapping:\n            if not stack or stack.pop() != mapping[char]:\n                return False\n        else:\n            continue\n    return not stack\n```",
+          "rule": 0.667,
+          "checks": [
+            {
+              "type": "codeBlock",
+              "score": 1.0
+            },
+            {
+              "type": "pythonParses",
+              "score": 0.0
+            },
+            {
+              "type": "codeContains",
+              "score": 1.0
+            }
+          ],
+          "judge": 9,
+          "judgeReason": "スタックで正しく判定し、閉じ括弧の不一致と余った括弧も適切に処理。冗長なelseのみ減点。",
+          "score": 80.0
+        },
+        {
+          "itemId": "long-1",
+          "category": "longInput",
+          "prompt": "The city council met on Tuesday to review the transport budget for the coming year. The finance officer reported that fare income had fallen by four per cent, mostly because two suburban lines were closed for repairs between March and June. Maintenance costs rose by eleven per cent over the same period, and the council had to hire replacement buses for eighty-one days. Councillor Adeyemi argued that the replacement buses were too expensive and proposed shorter closures spread over two years instead. Councillor Brandt disagreed, saying that repeated closures would cost more in the long run and annoy passengers twice. The engineering department estimated that the two-year option would add about 1.4 million to the total bill but would keep at least one line open at all times. After a long discussion the council voted six to four to keep the single longer closure, but asked the department to publish a weekly progress report and to run the replacement buses every ten minutes rather than every fifteen. The chair noted that the decision would be reviewed in September if the works fell behind schedule.\n\nHow did the council vote, and what two conditions did they attach? Answer in one sentence.",
+          "response": "The council voted six to four to keep the single longer closure, but asked the department to publish a weekly progress report and to run the replacement buses every ten minutes rather than every fifteen.",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "containsAny",
+              "score": 1.0
+            }
+          ],
+          "judge": 9,
+          "judgeReason": "投票結果と2条件を一文で正確に回答。原文の流用が多いが指示に忠実で問題なし。",
+          "score": 93.3
+        },
+        {
+          "itemId": "long-2",
+          "category": "longInput",
+          "prompt": "The city council met on Tuesday to review the transport budget for the coming year. The finance officer reported that fare income had fallen by four per cent, mostly because two suburban lines were closed for repairs between March and June. Maintenance costs rose by eleven per cent over the same period, and the council had to hire replacement buses for eighty-one days. Councillor Adeyemi argued that the replacement buses were too expensive and proposed shorter closures spread over two years instead. Councillor Brandt disagreed, saying that repeated closures would cost more in the long run and annoy passengers twice. The engineering department estimated that the two-year option would add about 1.4 million to the total bill but would keep at least one line open at all times. After a long discussion the council voted six to four to keep the single longer closure, but asked the department to publish a weekly progress report and to run the replacement buses every ten minutes rather than every fifteen. The chair noted that the decision would be reviewed in September if the works fell behind schedule.\n\nWhich councillor wanted shorter closures, and what did the engineering department estimate that option would cost? Answer in one sentence.",
+          "response": "Councillor Adeyemi wanted shorter closures, and the engineering department estimated that two-year option would add about 1.4 million to the total bill.",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "containsAny",
+              "score": 1.0
+            }
+          ],
+          "judge": 10,
+          "judgeReason": "Adeyemiと約140万の追加の2点が正確で、一文で簡潔に回答している。",
+          "score": 100.0
+        },
+        {
+          "itemId": "long-3",
+          "category": "longInput",
+          "prompt": "The city council met on Tuesday to review the transport budget for the coming year. The finance officer reported that fare income had fallen by four per cent, mostly because two suburban lines were closed for repairs between March and June. Maintenance costs rose by eleven per cent over the same period, and the council had to hire replacement buses for eighty-one days. Councillor Adeyemi argued that the replacement buses were too expensive and proposed shorter closures spread over two years instead. Councillor Brandt disagreed, saying that repeated closures would cost more in the long run and annoy passengers twice. The engineering department estimated that the two-year option would add about 1.4 million to the total bill but would keep at least one line open at all times. After a long discussion the council voted six to four to keep the single longer closure, but asked the department to publish a weekly progress report and to run the replacement buses every ten minutes rather than every fifteen. The chair noted that the decision would be reviewed in September if the works fell behind schedule.\n\nSummarise the passage in three bullet points, each starting with \"- \".",
+          "response": "- Fare income dropped by 4%, due to two suburban lines closed for repairs (March-June).\n- Maintenance costs increased by 11%, leading to hiring replacement buses for 81 days.\n- Council voted 6-4 to keep the single longer closure, but requested weekly progress reports and more frequent bus runs.",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "bullets",
+              "score": 1.0
+            }
+          ],
+          "judge": 7,
+          "judgeReason": "3点で骨子を押さえ形式も適切だが、費用増が代替バス雇用を招いたとする因果の誤りがある。",
+          "score": 80.0
+        },
+        {
+          "itemId": "long-4",
+          "category": "longInput",
+          "prompt": "The city council met on Tuesday to review the transport budget for the coming year. The finance officer reported that fare income had fallen by four per cent, mostly because two suburban lines were closed for repairs between March and June. Maintenance costs rose by eleven per cent over the same period, and the council had to hire replacement buses for eighty-one days. Councillor Adeyemi argued that the replacement buses were too expensive and proposed shorter closures spread over two years instead. Councillor Brandt disagreed, saying that repeated closures would cost more in the long run and annoy passengers twice. The engineering department estimated that the two-year option would add about 1.4 million to the total bill but would keep at least one line open at all times. After a long discussion the council voted six to four to keep the single longer closure, but asked the department to publish a weekly progress report and to run the replacement buses every ten minutes rather than every fifteen. The chair noted that the decision would be reviewed in September if the works fell behind schedule.\n\nDoes the passage say when the decision would be reviewed? Answer with the month only, or \"not stated\".",
+          "response": "September",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "containsAny",
+              "score": 1.0
+            }
+          ],
+          "judge": 10,
+          "judgeReason": "本文の記述どおりSeptemberのみを回答し、余計な情報もなく指示に完全に従っている。",
+          "score": 100.0
+        },
+        {
+          "itemId": "long-5",
+          "category": "longInput",
+          "prompt": "The city council met on Tuesday to review the transport budget for the coming year. The finance officer reported that fare income had fallen by four per cent, mostly because two suburban lines were closed for repairs between March and June. Maintenance costs rose by eleven per cent over the same period, and the council had to hire replacement buses for eighty-one days. Councillor Adeyemi argued that the replacement buses were too expensive and proposed shorter closures spread over two years instead. Councillor Brandt disagreed, saying that repeated closures would cost more in the long run and annoy passengers twice. The engineering department estimated that the two-year option would add about 1.4 million to the total bill but would keep at least one line open at all times. After a long discussion the council voted six to four to keep the single longer closure, but asked the department to publish a weekly progress report and to run the replacement buses every ten minutes rather than every fifteen. The chair noted that the decision would be reviewed in September if the works fell behind schedule.\n\nWhat was the main reason fare income fell? Answer in one short sentence.",
+          "response": "Fare income fell primarily due to two suburban lines being closed for repairs between March and June.",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "containsAny",
+              "score": 1.0
+            }
+          ],
+          "judge": 10,
+          "judgeReason": "郊外2路線の修繕閉鎖を主因として正確に挙げ、一文で簡潔に答えている。",
+          "score": 100.0
+        },
+        {
+          "itemId": "long-6",
+          "category": "longInput",
+          "prompt": "The city council met on Tuesday to review the transport budget for the coming year. The finance officer reported that fare income had fallen by four per cent, mostly because two suburban lines were closed for repairs between March and June. Maintenance costs rose by eleven per cent over the same period, and the council had to hire replacement buses for eighty-one days. Councillor Adeyemi argued that the replacement buses were too expensive and proposed shorter closures spread over two years instead. Councillor Brandt disagreed, saying that repeated closures would cost more in the long run and annoy passengers twice. The engineering department estimated that the two-year option would add about 1.4 million to the total bill but would keep at least one line open at all times. After a long discussion the council voted six to four to keep the single longer closure, but asked the department to publish a weekly progress report and to run the replacement buses every ten minutes rather than every fifteen. The chair noted that the decision would be reviewed in September if the works fell behind schedule.\n\nList every number that appears in the passage, in the order they appear, separated by commas. Numbers written as words count.",
+          "response": "4, two, 11, 81, 2, 1.4, 6, 4, 10, 15, September",
+          "rule": 1.0,
+          "checks": [
+            {
+              "type": "containsAny",
+              "score": 1.0
+            }
+          ],
+          "judge": 6,
+          "judgeReason": "順序はほぼ正しいが、Septemberの誤混入、millionの欠落、表記の不統一、oneの抜けがある",
+          "score": 73.3
+        }
+      ]
+    }
+  ]
+}
